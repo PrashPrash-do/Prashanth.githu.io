@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prashanth Gowda S</title>
+<meta name="description" content="Cyber security graduate and full-stack developer in Bengaluru.">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.5}
+main{max-width:900px;margin:auto;padding:24px 16px}a{color:#a5b4fc}h1{margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+article{background:#1e293b;border-radius:12px;padding:16px}article h3{margin:0 0 6px}small{color:#94a3b8}
+</style>
+</head>
+<body>
+<main>
+<h1>Prashanth Gowda S</h1>
+<p>Cyber security graduate and full-stack developer, Bengaluru.<br>
+<a href="mailto:prashanthjd11@gmail.com">Email</a> · <a href="https://linkedin.com/in/prashanth-gowda-s-74b771254">LinkedIn</a> · <a href="https://github.com/PrashPrash-do">GitHub</a></p>
+<h2>Projects</h2>
+<div class="grid" id="projects"></div>
+</main>
+<script>
+// After you deploy a project, paste its address into "live".
+const projects = [
+  { name: 'ProFit AI', text: 'Fitness app with AI meal scanning, AI coach and row-level security.', tech: 'React, Supabase, Gemini', code: 'https://github.com/PrashPrash-do/fitlife/tree/profit-ai', live: '' },
+  { name: 'Phishing Email Analyzer', text: 'Explains why an email looks like phishing.', tech: 'Python', code: 'https://github.com/PrashPrash-do/work/tree/new-projects/phishing-analyzer', live: '' },
+  { name: 'Secure Notes', text: 'Notes API with roles, hashed passwords and rate-limited login.', tech: 'Node.js, PostgreSQL', code: 'https://github.com/PrashPrash-do/work/tree/new-projects/notes-api', live: '' },
+  { name: 'Log Triage Assistant', text: 'Sorts SSH login events and measures its own error rate.', tech: 'Python', code: 'https://github.com/PrashPrash-do/work/tree/new-projects/log-triage', live: '' },
+  { name: 'TaskFlow', text: 'Task manager with progress tracking and dark mode.', tech: 'React, Tailwind CSS', code: 'https://github.com/PrashPrash-do/todo-list-app', live: 'https://prashprash-do.github.io/todo-list-app/' },
+  { name: 'Live Chat', text: 'Real-time chat with online count and typing indicator.', tech: 'Node.js, Socket.IO', code: 'https://github.com/PrashPrash-do/chat-app--built--by--prashanth/tree/finish-website', live: '' },
+  { name: 'IoT Health Monitor', text: 'Dashboard of simulated vital signs with CSV export.', tech: 'React, TypeScript', code: '', live: '' },
+  { name: 'TravelNest', text: 'Demo travel booking app.', tech: 'React, TypeScript', code: '', live: '' },
+  { name: 'LavaValue', text: 'Demo online store with search and cart.', tech: 'React, TypeScript', code: '', live: '' },
+];
+for (const p of projects) {
+  const card = document.createElement('article');
+  card.innerHTML = '<h3></h3><p></p><small></small><p></p>';
+  card.querySelector('h3').textContent = p.name;
+  card.querySelector('p').textContent = p.text;
+  card.querySelector('small').textContent = p.tech;
+  for (const [label, url] of [['Live demo', p.live], ['Code', p.code]]) {
+    if (url) card.lastChild.append(Object.assign(document.createElement('a'), { href: url, textContent: label }), ' ');
+  }
+  document.getElementById('projects').append(card);
+}
+</script>
+</body>
+</html>
