@@ -30,13 +30,19 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;margin:64px 0 24px}
 .js [data-reveal]{opacity:0;translate:0 40px}.js [data-reveal].in{opacity:1;translate:0}
 footer{margin-top:72px;background:var(--ink);color:#fff;padding:36px 0;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js [data-reveal]{opacity:1;translate:0}}
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--ink);color:var(--lime);font-size:clamp(3rem,14vw,9rem);font-weight:800;animation:wipe .8s 1.1s cubic-bezier(.8,0,.15,1) forwards}@keyframes wipe{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.morph{display:inline-block;background:var(--lime);color:var(--ink);border-radius:8px;padding:0 10px;min-width:11ch;font-weight:700}
+.card{position:relative}.card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px at var(--x,50%) var(--y,50%),rgb(200 242 74/.35),transparent)}.card:hover::after{opacity:1}
+.bar{position:fixed;left:0;top:0;height:5px;background:var(--lime);z-index:15;width:0}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
 </style>
 </head>
 <body>
+<div class="intro" aria-hidden="true">PG</div><div class="bar" aria-hidden="true"></div>
 <header>
   <div class="wrap">
     <h1 aria-label="Prashanth Gowda S"><span>Prashanth</span> <span style="animation-delay:.12s">Gowda&nbsp;S</span></h1>
-    <p>Cyber security graduate and full-stack developer in Bengaluru. Everything below opens and works in your browser.</p>
+    <p>Cyber security graduate in Bengaluru. I <span class="morph" id="morph">build apps</span><br>Everything below opens and works in your browser.</p>
     <nav class="links"><a href="#live">See the projects</a><a href="mailto:prashanthjd11@gmail.com">Email me</a><a href="https://linkedin.com/in/prashanth-gowda-s-74b771254">LinkedIn</a><a href="https://github.com/PrashPrash-do">GitHub</a></nav>
   </div>
   <div class="ticker" aria-hidden="true"><div id="tick">React / TypeScript / Node.js / Python / PostgreSQL / Supabase / Vite / Cyber security / </div></div>
@@ -70,6 +76,18 @@ document.getElementById('tick').textContent = document.getElementById('tick').te
 document.documentElement.classList.add('js');
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
 document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lines = ['build apps', 'read logs', 'check phishing', 'secure logins'], morph = document.getElementById('morph');
+let n = 0;
+if (!calm) setInterval(() => {
+  const next = lines[++n % lines.length]; let step = 0;
+  const t = setInterval(() => {
+    morph.textContent = next.slice(0, step) + [...next.slice(step)].map(() => 'abcdefghijklmnopqrstuvwxyz'[Math.random() * 26 | 0]).join('');
+    if (++step > next.length) clearInterval(t);
+  }, 45);
+}, 2600);
+document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.x + 'px'); c.style.setProperty('--y', e.clientY - r.y + 'px'); }));
+addEventListener('scroll', () => { document.querySelector('.bar').style.width = scrollY / (document.documentElement.scrollHeight - innerHeight) * 100 + '%'; }, { passive: true });
 </script>
 </body>
 </html>
