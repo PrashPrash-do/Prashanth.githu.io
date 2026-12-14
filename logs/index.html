@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'">
+<title>SSH log triage</title>
+<meta name="description" content="Paste SSH login lines and see which addresses look like normal use, guessing or a break-in.">
+<link rel="stylesheet" href="../tool.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../">All projects</a><h1>SSH log triage</h1><p>Paste SSH login lines and see which addresses look like normal use, guessing or a break-in.</p></div></header>
+<main class="wrap">
+<textarea id="input" aria-label="Lines from auth.log" placeholder="Lines from auth.log" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="run">Sort these logins</button><button id="sample">Load sample log</button></div>
+<p id="status" role="status"></p>
+<div id="out"></div>
+</main>
+<footer class="wrap">The Python runs inside your browser, so what you paste is not uploaded. Built by Prashanth Gowda S.</footer>
+<script type="module">
+import { python, el } from '../py.js';
+const $ = (id) => document.getElementById(id);
+const load = (file) => async () => { $('input').value = await (await fetch(file)).text(); $('out').replaceChildren(); };
+async function run(file, work) {
+  if (!$('input').value.trim()) return ($('status').textContent = 'Paste some text or load a sample first.');
+  $('run').disabled = true; $('status').textContent = 'Starting Python. The first run takes a few seconds.';
+  try { const py = await python(file); py.globals.set('raw', $('input').value.slice(0, 200000).replace(/\r\n/g, '\n').trimStart()); $('out').replaceChildren(); work(py); $('status').textContent = ''; }
+  catch (e) { console.error(e); $('status').textContent = 'Could not check that. Reload the page and try again.'; }
+  $('run').disabled = false;
+}
+$('sample').onclick = load('sample_auth.log');
+$('run').onclick = () => run('triage.py', (py) => {
+  const rows = JSON.parse(py.runPython('import json, triage; json.dumps([[ip, len(ev), *triage.rules(ev)] for ip, ev in triage.parse(raw.splitlines()).items()])'));
+  const rank = { incident: 0, suspicious: 1, benign: 2 };
+  rows.sort((a, b) => rank[a[2]] - rank[b[2]]);
+  if (!rows.length) return $('out').append(el('p', 'No SSH login lines found in that text.'));
+  rows.forEach(([ip, n, label, reason], i) => { const d = el('div', '', 'item'); d.style.animationDelay = i * 90 + 'ms'; d.append(el('span', label, 'tag ' + label), el('strong', ip), el('div', reason + ' Events: ' + n + '.')); $('out').append(d); });
+});
+</script>
+</body>
+</html>
