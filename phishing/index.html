@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'">
+<title>Phishing email analyzer</title>
+<meta name="description" content="Paste an email's full source and see why it looks suspicious. A low score does not prove an email is safe.">
+<link rel="stylesheet" href="../tool.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../">All projects</a><h1>Phishing email analyzer</h1><p>Paste an email's full source and see why it looks suspicious. A low score does not prove an email is safe.</p></div></header>
+<main class="wrap">
+<textarea id="input" aria-label="Email source (in Gmail: menu, then Show original)" placeholder="Email source (in Gmail: menu, then Show original)" spellcheck="false"></textarea>
+<div class="row"><button class="main" id="run">Check email</button><button id="bad">Load a phishing sample</button><button id="good">Load a clean sample</button></div>
+<p id="status" role="status"></p>
+<div id="out"></div>
+</main>
+<footer class="wrap">The Python runs inside your browser, so what you paste is not uploaded. Built by Prashanth Gowda S.</footer>
+<script type="module">
+import { python, el } from '../py.js';
+const $ = (id) => document.getElementById(id);
+const load = (file) => async () => { $('input').value = await (await fetch(file)).text(); $('out').replaceChildren(); };
+async function run(file, work) {
+  if (!$('input').value.trim()) return ($('status').textContent = 'Paste some text or load a sample first.');
+  $('run').disabled = true; $('status').textContent = 'Starting Python. The first run takes a few seconds.';
+  try { const py = await python(file); py.globals.set('raw', $('input').value.slice(0, 200000).replace(/\r\n/g, '\n').trimStart()); $('out').replaceChildren(); work(py); $('status').textContent = ''; }
+  catch (e) { console.error(e); $('status').textContent = 'Could not check that. Reload the page and try again.'; }
+  $('run').disabled = false;
+}
+$('bad').onclick = load('sample_phish.eml'); $('good').onclick = load('sample_clean.eml');
+$('run').onclick = () => run('analyzer.py', (py) => {
+  const r = JSON.parse(py.runPython('import json, analyzer; json.dumps(analyzer.analyze(raw))'));
+  const meter = el('div', '', 'meter'), bar = el('i'); meter.append(bar);
+  bar.style.background = r.score >= 50 ? 'var(--red)' : r.score >= 25 ? 'var(--amber)' : '#2f9e6e';
+  $('out').append(el('h2', r.verdict + ' (' + r.score + '/100)'), meter);
+  r.findings.forEach((f, i) => { const d = el('div', '', 'item'); d.style.animationDelay = i * 90 + 'ms'; d.append(el('span', '+' + f.points, 'tag suspicious'), el('strong', f.title), el('div', f.detail)); $('out').append(d); });
+  requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = r.score + '%')));
+});
+</script>
+</body>
+</html>
