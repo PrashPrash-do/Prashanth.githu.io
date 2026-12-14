@@ -24,11 +24,25 @@ textarea{background:#0f1726;color:#dce7fb;border:1px solid var(--line);border-ra
 .term{background:#0f1726;border:1px solid var(--line);border-radius:14px;overflow:hidden}.term .bar{display:flex;gap:7px;padding:12px}.term .bar i{width:12px;height:12px;border-radius:50%;background:#465a7d}.term [role=tabpanel],.term .tabs{padding:0 20px}
 .term h4{font:700 1rem PM,monospace;color:#8fe3a5;margin:20px 0 6px}.term h4::before{content:'# '}.term p{margin:4px 0 10px}.term .code{background:#202c44}.term .btn.main{background:#5ee0ff;color:#0f1726;border-radius:8px;padding:8px 16px;text-decoration:none;display:inline-block}
 .tabs button{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 16px}.tabs [aria-selected=true]{background:#e6ecf7;color:#172033}
-</style>
+
+.bar-top{position:fixed;inset:0 0 auto;height:5px;z-index:20;transform-origin:left;transform:scaleX(0);background:var(--fx)}
+@supports (animation-timeline:scroll()){.bar-top{animation:fill linear both;animation-timeline:scroll()}}@keyframes fill{to{transform:scaleX(1)}}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}h1 .w>span{display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.1,1) calc(var(--n)*70ms) both}
+@keyframes rise{from{transform:translateY(110%) rotate(6deg)}}
+.rv{opacity:0;translate:0 46px;transition:opacity .6s,translate .8s cubic-bezier(.2,.9,.1,1)}.rv.in{opacity:1;translate:0}
+:root{--fx:#5ee0ff}
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);font:14px/2.6 PM,monospace;color:#7d8fb3;margin-top:28px}.tick div{display:inline-block;animation:run 36s linear infinite}.tick span{padding:0 28px}.tick em{font-style:normal;color:#ff8f8f;font-weight:700}@keyframes run{to{transform:translateX(-50%)}}
+.line button{animation:fly .6s cubic-bezier(.2,.9,.1,1) calc(.5s + var(--c)*90ms) backwards}@keyframes fly{from{opacity:0;transform:translateY(40px) rotate(-6deg)}}
+.says.pop{animation:pop .4s cubic-bezier(.3,1.6,.4,1)}@keyframes pop{from{scale:.96;opacity:.3}}
+textarea.busy{background:linear-gradient(#0000,#5ee0ff55,#0000) 0 -60px/100% 60px no-repeat #0f1726;animation:scan 1s linear infinite}@keyframes scan{to{background-position:0 260px}}
+.col{transition:translate .3s,box-shadow .3s}.col:hover{translate:0 -6px;box-shadow:0 18px 30px -20px var(--k)}
+.col:has([data-c=incident] .card){animation:alarm 1.2s ease-in-out 3}@keyframes alarm{50%{box-shadow:0 0 0 6px #ff6b6b66}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scribble path{stroke-dashoffset:0}.mail.shown mark{background-size:100% 100%}}</style>
 </head>
 <body>
+<div class="bar-top" aria-hidden="true"></div>
 <nav class="top"><a href="../">All projects</a><span><a href="#line">Read a line</a><a href="#try">Sort your log</a><a href="#install">Install</a><a href="#help">Help</a></span></nav>
-<header class="wrap"><h1>What is your server trying to tell you?</h1><p>A server writes one line each time someone tries to log in. Press any piece of this line to see what it means.</p></header>
+<header class="wrap"><h1>What is your server trying to tell you?</h1><p>A server writes one line each time someone tries to log in. Press any piece of this line to see what it means.</p></header><div class="tick" aria-hidden="true"><div><span>sshd: Accepted password for asha from 10.0.0.1</span><span>sshd: Failed password for root from 203.0.113.5</span><span><em>sshd: Failed password for admin from 203.0.113.7</em></span><span>sshd: Invalid user test from 203.0.113.5</span><span><em>sshd: Accepted password for admin from 203.0.113.7</em></span><span>sshd: Accepted password for asha from 10.0.0.1</span><span>sshd: Failed password for root from 203.0.113.5</span><span><em>sshd: Failed password for admin from 203.0.113.7</em></span><span>sshd: Invalid user test from 203.0.113.5</span><span><em>sshd: Accepted password for admin from 203.0.113.7</em></span></div></div>
 <main class="wrap">
 <div id="line"><div class="line"><button type="button" aria-pressed="false" data-t="When" data-d="The date and time it happened." style="--c:0">Dec 14 03:12:09</button><button type="button" aria-pressed="false" data-t="Which computer" data-d="The name of the server that wrote this line." style="--c:1">web01</button><button type="button" aria-pressed="false" data-t="Which program" data-d="sshd is the program that lets people log in from far away." style="--c:2">sshd[811]:</button><button type="button" aria-pressed="true" data-t="What happened" data-d="Someone typed a wrong password." style="--c:3">Failed password</button><button type="button" aria-pressed="false" data-t="Which account" data-d="root is the most powerful account, so attackers try it first." style="--c:4">for root</button><button type="button" aria-pressed="false" data-t="From where" data-d="The internet address that tried to get in." style="--c:5">from 203.0.113.7</button><button type="button" aria-pressed="false" data-t="How" data-d="Technical details of the connection. You can usually ignore them." style="--c:6">port 50122 ssh2</button></div><div class="says" aria-live="polite"><h2 id="what">What happened</h2><p id="means">Someone typed a wrong password.</p></div></div>
 <section id="try"><h2>One line is normal. Hundreds are not.</h2><p>Paste your log and every address is sorted into three piles. It is read inside your browser and is not uploaded.</p><textarea id="input" aria-label="Lines from auth.log" placeholder="Paste lines from auth.log" spellcheck="false"></textarea><p><button class="btn go" id="run" type="button">Sort these logins</button><button class="btn" id="sample" type="button">Load sample log</button></p><p id="status" role="status"></p>
@@ -60,5 +74,15 @@ $('run').onclick = () => run('triage.py', (py) => {
   rows.forEach(([ip, n, label, reason], i) => { const d = el('div', '', 'card'); d.style.animationDelay = i * 120 + 'ms'; d.append(el('b', ip), el('div', reason + ' Events: ' + n + '.')); document.querySelector('[data-c="' + label + '"]').append(d); });
 });
 </script>
+<script>(()=>{
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const h=document.querySelector('h1'),text=h.textContent;h.setAttribute('aria-label',text);
+  h.replaceChildren(...text.split(' ').flatMap((w,i)=>{const o=document.createElement('span'),s=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');o.style.setProperty('--n',i);s.textContent=w;o.append(s);return [o,' ']}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('main section h2, main section .slip, .m, #help details').forEach(x=>{if(x.getBoundingClientRect().top>innerHeight){x.classList.add('rv');io.observe(x);x.addEventListener('transitionend',()=>x.classList.remove('rv','in'),{once:true})}});
+}
+const says=document.querySelector('.says'),ta=document.getElementById('input');
+document.querySelectorAll('.line button').forEach(b=>b.addEventListener('click',()=>{says.classList.remove('pop');void says.offsetWidth;says.classList.add('pop')}));
+new MutationObserver(()=>ta.classList.toggle('busy',document.getElementById('run').disabled)).observe(document.getElementById('run'),{attributes:true});})();</script>
 </body>
 </html>

@@ -27,11 +27,28 @@ textarea{border:1px solid var(--line);border-radius:14px;background:#f8f9fd}.met
 .check{list-style:none;padding:0}.check li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin-bottom:18px}.check input{width:24px;height:24px;margin-top:2px;accent-color:#1a56db}
 .tabs button{border:0;background:none;border-bottom:4px solid transparent;padding:8px 6px}.tabs [aria-selected=true]{border-color:#1a56db;font-weight:700}
 @media(max-width:700px){.inbox{grid-template-columns:minmax(0,1fr)}.list{display:none}.vote{grid-column:1}}
-</style>
+
+.bar-top{position:fixed;inset:0 0 auto;height:5px;z-index:20;transform-origin:left;transform:scaleX(0);background:var(--fx)}
+@supports (animation-timeline:scroll()){.bar-top{animation:fill linear both;animation-timeline:scroll()}}@keyframes fill{to{transform:scaleX(1)}}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}h1 .w>span{display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.1,1) calc(var(--n)*70ms) both}
+@keyframes rise{from{transform:translateY(110%) rotate(6deg)}}
+.rv{opacity:0;translate:0 46px;transition:opacity .6s,translate .8s cubic-bezier(.2,.9,.1,1)}.rv.in{opacity:1;translate:0}
+:root{--fx:#1a56db}header{position:relative}
+.hook{position:absolute;right:24px;top:-6px;width:96px;height:155px;transform-origin:48px 0;animation:swing 4.5s ease-in-out infinite;pointer-events:none}.hook path,.hook line{stroke:#1f2430;stroke-width:3;fill:none;stroke-linecap:round}.hook .env{animation:bite 4.5s ease-in-out infinite;transform-origin:65px 170px}
+@keyframes swing{50%{transform:rotate(-9deg)}0%,100%{transform:rotate(9deg)}}@keyframes bite{0%,70%,100%{scale:1}76%{scale:1.2}82%{scale:.94}}
+header h1,header p{max-width:74%}
+.mail{position:relative;animation:slidein .5s cubic-bezier(.2,.9,.1,1)}@keyframes slidein{from{opacity:0;transform:translateX(40px)}}
+.mail.shown mark{background:linear-gradient(#ffe45c,#ffe45c) 0 0/0 100% no-repeat;animation:swipe .5s ease-out forwards}.mail.shown p:nth-of-type(3) mark{animation-delay:.35s}.mail.shown p:nth-of-type(4) mark{animation-delay:.7s}@keyframes swipe{to{background-size:100% 100%}}
+.mail.shown::after{content:'Trick';position:absolute;right:22px;top:14px;font-weight:700;font-size:1.6rem;color:#c5221f;border:4px solid;border-radius:10px;padding:0 14px;rotate:-12deg;animation:stamp .45s cubic-bezier(.3,1.8,.4,1) .2s both}.mail.shown[data-bad="0"]::after{content:'Safe';color:#137333}@keyframes stamp{from{scale:3;opacity:0}}
+.note{animation:slidein .5s both}.note:nth-of-type(odd){animation-delay:.12s}
+.pill{transition:transform .25s cubic-bezier(.3,1.8,.4,1),box-shadow .25s}.pill:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 18px -10px #22336699}
+@media(max-width:700px){header h1,header p{max-width:none}.hook{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scribble path{stroke-dashoffset:0}.mail.shown mark{background-size:100% 100%}}</style>
 </head>
 <body>
+<div class="bar-top" aria-hidden="true"></div>
 <nav class="top"><a href="../">All projects</a><span><a href="#play">Play</a><a href="#try">Check an email</a><a href="#install">Install</a><a href="#help">Help</a></span></nav>
-<header class="wrap"><h1>Can you spot the trick?</h1><p>Phishing is a fake message that tries to steal your password or money. Read each email below and decide. Then you will see the clues.</p></header>
+<header class="wrap"><svg class="hook" viewBox="0 0 130 210" aria-hidden="true"><line x1="65" y1="0" x2="65" y2="105"/><path d="M65 105v26c0 22-30 22-30 2l9 9"/><g class="env"><path d="M35 150h60v40H35z" style="fill:#ffe45c"/><path d="M35 150l30 24 30-24"/></g></svg><h1>Can you spot the trick?</h1><p>Phishing is a fake message that tries to steal your password or money. Read each email below and decide. Then you will see the clues.</p></header>
 <main class="wrap">
 <div id="play" class="inbox"><ul class="list"><li aria-current="true"><b>NorthBank Security</b><span>Your account is locked</span></li><li><b>City Library</b><span>Your book is due on Friday</span></li><li><b>ParcelCo Delivery</b><span>We could not deliver your parcel</span></li></ul><div><article class="mail" data-bad="1"><h3>Your account is locked</h3><div class="from"><i>N</i><div><b>NorthBank Security</b><br><mark>alerts@n0rthbank-login.example<sup>1</sup></mark></div></div><p>Dear customer,</p><p>We noticed a problem. <mark>You must verify within 24 hours or your account will be closed.<sup>2</sup></mark></p><p><mark>Sign in at northbank.example<sup>3</sup></mark></p><p>NorthBank Team</p><div class="answer" hidden><h4>It is a trick.</h4><ol><li><b>The sender.</b> The address says n0rthbank, with a zero instead of the letter o.</li><li><b>Rushing you.</b> A short deadline and a threat stop you from thinking.</li><li><b>The link.</b> The text shows one website. Pressing it would open a different one, 198.51.100.7.</li></ol></div></article><article class="mail" data-bad="0" hidden><h3>Your book is due on Friday</h3><div class="from"><i>C</i><div><b>City Library</b><br>desk@citylibrary.example</div></div><p>Hello Asha,</p><p><mark>The book you borrowed is due back on Friday.<sup>1</sup></mark></p><p><mark>You can return it at the front desk, or renew it there.<sup>2</sup></mark></p><p>City Library</p><div class="answer" hidden><h4>This one is safe.</h4><ol><li><b>Nothing to press.</b> No link and no attachment.</li><li><b>No pressure.</b> It does not ask for a password or money.</li></ol></div></article><article class="mail" data-bad="1" hidden><h3>We could not deliver your parcel</h3><div class="from"><i>P</i><div><b>ParcelCo Delivery</b><br><mark>track@parcelco.example<sup>1</sup></mark></div></div><p>Hi,</p><p><mark>Pay a small fee of 49 rupees today to get your parcel.<sup>2</sup></mark></p><p><mark>Open the attached file: invoice.pdf.exe<sup>3</sup></mark></p><p>ParcelCo</p><div class="answer" hidden><h4>It is a trick.</h4><ol><li><b>Where replies go.</b> Replies go to collect@mailbox.example, not to the sender.</li><li><b>Small fee.</b> A tiny payment is a way to collect your card details.</li><li><b>The attachment.</b> It ends in .exe, so it is a program, not a document.</li></ol></div></article></div><div class="vote"><button type="button" class="pill good" data-v="0">Looks safe</button><button type="button" class="pill bad" data-v="1">It's a trick</button><button type="button" class="pill go" id="next" hidden>Next email</button><p id="score" role="status"></p></div></div>
 <section id="try"><h2>Now check a real one</h2><p>In Gmail, open the email, press the three dots and choose <b>Show original</b>. Paste it here. It is checked inside your browser and is not uploaded.</p><textarea id="input" aria-label="Email source" placeholder="Paste the email here" spellcheck="false"></textarea><p><button class="pill go" id="run" type="button">Find the clues</button> <button class="pill" id="bad" type="button">Use a fake sample</button> <button class="pill" id="good" type="button">Use a safe sample</button></p><p id="status" role="status"></p><div id="out"></div></section>
@@ -66,5 +83,13 @@ $('run').onclick = () => run('analyzer.py', (py) => {
   requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = r.score + '%')));
 });
 </script>
+<script>(()=>{
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const h=document.querySelector('h1'),text=h.textContent;h.setAttribute('aria-label',text);
+  h.replaceChildren(...text.split(' ').flatMap((w,i)=>{const o=document.createElement('span'),s=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');o.style.setProperty('--n',i);s.textContent=w;o.append(s);return [o,' ']}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('main section h2, main section .slip, .m, #help details').forEach(x=>{if(x.getBoundingClientRect().top>innerHeight){x.classList.add('rv');io.observe(x);x.addEventListener('transitionend',()=>x.classList.remove('rv','in'),{once:true})}});
+}
+})();</script>
 </body>
 </html>
