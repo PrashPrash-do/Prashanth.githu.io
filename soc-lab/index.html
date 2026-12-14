@@ -22,12 +22,25 @@ details{border-bottom:2px solid var(--line);padding:12px 0}summary{cursor:pointe
 .map{list-style:none;padding:0;margin:26px 0}.m{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;position:relative;padding-bottom:22px}.m:not(:last-child)::before{content:'';position:absolute;left:30px;top:60px;bottom:0;border-left:5px dotted #8e85de}
 .node{width:64px;height:64px;border-radius:50%;border:0;background:#fff;font-weight:700;font-size:1.4rem;box-shadow:0 6px 0 #8e85de}.m.done .node{background:#1c9b63;color:#fff;box-shadow:0 6px 0 #0f6540}.m details{background:#fff;border:0;border-radius:16px;padding:18px 20px}.m summary{font-size:1.15rem}
 .win{background:#1c9b63;color:#fff;border-radius:16px;padding:20px;text-align:center}
-</style>
+
+.bar-top{position:fixed;inset:0 0 auto;height:5px;z-index:20;transform-origin:left;transform:scaleX(0);background:var(--fx)}
+@supports (animation-timeline:scroll()){.bar-top{animation:fill linear both;animation-timeline:scroll()}}@keyframes fill{to{transform:scaleX(1)}}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}h1 .w>span{display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.1,1) calc(var(--n)*70ms) both}
+@keyframes rise{from{transform:translateY(110%) rotate(6deg)}}
+.rv{opacity:0;translate:0 46px;transition:opacity .6s,translate .8s cubic-bezier(.2,.9,.1,1)}.rv.in{opacity:1;translate:0}
+:root{--fx:#ff7a1a}header{position:relative;overflow:hidden}header .wrap{position:relative;z-index:1}
+.radar{position:absolute;right:-140px;top:-140px;width:520px;height:520px;border-radius:50%;background:repeating-radial-gradient(#0000 0 62px,#8e85de55 62px 64px);opacity:.8}.radar::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff7a1a88,#0000 70deg);animation:spin 4s linear infinite}@keyframes spin{to{rotate:360deg}}
+.stage{position:relative}.stage div{background:#201a55e6;transition:background .3s,color .3s}.stage div.on{background:#ff7a1a;animation:hit .5s cubic-bezier(.3,2,.4,1)}@keyframes hit{50%{scale:1.14;rotate:-3deg}}
+.pkt{position:absolute;top:-9px;left:14%;width:18px;height:18px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 18px 6px #ff7a1a99;opacity:0;pointer-events:none}.stage.go .pkt{animation:travel 1.8s ease-in-out}.stage.go .pkt:nth-of-type(2){animation-delay:.15s}@keyframes travel{0%{opacity:1;left:14%}90%{opacity:1}100%{left:84%;opacity:0}}
+.node{transition:scale .25s cubic-bezier(.3,2,.4,1),background .3s}.node:hover{scale:1.14}.m.done .node{animation:hit .5s}
+.conf{position:fixed;top:-12px;width:10px;height:16px;z-index:30;animation:fall 2.6s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scribble path{stroke-dashoffset:0}.mail.shown mark{background-size:100% 100%}}</style>
 </head>
 <body>
+<div class="bar-top" aria-hidden="true"></div>
 <nav class="top"><a href="../">All projects</a><span><a href="#attack">Watch</a><a href="#install">Missions</a><a href="#help">Help</a></span></nav>
-<header><div class="wrap"><h1>Attack your own computer. Catch yourself.</h1><p>A SOC is a team that watches for attacks. This home lab lets you try the job with Wazuh, a free monitoring program.</p>
-<div id="attack"><div class="stage"><div><b aria-hidden="true">🧑‍💻</b>Attacker tries passwords</div><div><b aria-hidden="true">🖥️</b>Your practice computer writes it down</div><div><b aria-hidden="true">🚨</b>Wazuh raises an alarm</div></div><button type="button" class="btn" id="play">Play the attack</button></div></div></header>
+<header><div class="radar" aria-hidden="true"></div><div class="wrap"><h1>Attack your own computer. Catch yourself.</h1><p>A SOC is a team that watches for attacks. This home lab lets you try the job with Wazuh, a free monitoring program.</p>
+<div id="attack"><div class="stage"><i class="pkt" aria-hidden="true"></i><i class="pkt" aria-hidden="true"></i><div><b aria-hidden="true">🧑‍💻</b>Attacker tries passwords</div><div><b aria-hidden="true">🖥️</b>Your practice computer writes it down</div><div><b aria-hidden="true">🚨</b>Wazuh raises an alarm</div></div><button type="button" class="btn" id="play">Play the attack</button></div></div></header>
 <main class="wrap">
 <section id="install"><h2>Your missions</h2><p><b>These rule files have not yet been run on a live Wazuh server</b>, so you may need to adjust them. You need a computer that can give a practice machine 4 processors, 8 GB of memory and 50 GB of disk. Allow an evening.</p>
 <div class="prog"><div><i id="bar"></i></div><span id="count" role="status"></span></div><ol class="map"><li class="m"><button type="button" class="node" aria-label="Open mission 1">1</button><details open><summary>Make a practice computer</summary><p>Install <a href="https://www.virtualbox.org/wiki/Downloads">VirtualBox</a>, then create a virtual machine with <a href="https://ubuntu.com/download/server">Ubuntu Server 24.04</a>: 4 processors, 8 GB memory, 50 GB disk. The steps below are typed inside that machine.</p><p><label><input type="checkbox" data-m="0"> Mission done</label></p></details></li><li class="m"><button type="button" class="node" aria-label="Open mission 2">2</button><details><summary>Install the basics</summary><div class="code"><pre>sudo apt update
@@ -49,5 +62,14 @@ function paint(){const n=boxes.filter(b=>b.checked).length;boxes.forEach((b,i)=>
 boxes.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=()=>{paint();if(b.checked&&ms[i+1]){ms[i].querySelector('details').open=false;ms[i+1].querySelector('details').open=true}}});
 ms.forEach(m=>m.querySelector('.node').onclick=()=>{const d=m.querySelector('details');d.open=!d.open});paint();
 </script>
+<script>(()=>{
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const h=document.querySelector('h1'),text=h.textContent;h.setAttribute('aria-label',text);
+  h.replaceChildren(...text.split(' ').flatMap((w,i)=>{const o=document.createElement('span'),s=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');o.style.setProperty('--n',i);s.textContent=w;o.append(s);return [o,' ']}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('main section h2, main section .slip, .m, #help details').forEach(x=>{if(x.getBoundingClientRect().top>innerHeight){x.classList.add('rv');io.observe(x);x.addEventListener('transitionend',()=>x.classList.remove('rv','in'),{once:true})}});
+}
+const st=document.querySelector('.stage');document.getElementById('play').addEventListener('click',()=>{st.classList.remove('go');void st.offsetWidth;st.classList.add('go')});
+document.addEventListener('change',()=>{const boxes=[...document.querySelectorAll('[data-m]')];if(matchMedia('(prefers-reduced-motion: reduce)').matches||!boxes.every(b=>b.checked))return;for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*98}%;background:hsl(${Math.random()*360} 85% 58%);animation-delay:${Math.random()*.6}s`;document.body.append(c);setTimeout(()=>c.remove(),3500)}});})();</script>
 </body>
 </html>
