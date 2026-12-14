@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'">
+<title>Secure Notes</title>
+<meta name="description" content="A private notes app that shows how a safe login is built.">
+<link rel="stylesheet" href="../tool.css">
+</head>
+<body style="--accent:#6b2fb3">
+<nav class="top"><div class="wrap"><a href="../">All projects</a><span><a href="#what">What it does</a><a href="#install">Install</a><a href="#help">Help</a></span></div></nav>
+<header><div class="wrap hero"><div><h1>Secure Notes</h1><p>A private notes app that shows how a safe login is built.</p><a class="btn main" href="#install">Install it</a><a class="btn" href="https://github.com/PrashPrash-do/work/archive/refs/heads/main.zip">Download</a></div><ul class="demo" aria-label="Example"><li style="--i:0"><span>Password saved as a scrambled hash</span><b>protected</b></li><li style="--i:1"><span>Login limited to 10 tries in 15 minutes</span><b>rate limit</b></li><li style="--i:2"><span>You can only read your own notes</span><b>access control</b></li><li style="--i:3"><span>Admin page refused for normal users</span><b>403</b></li></ul></div></header>
+<main>
+
+<section id="what" class="wrap"><h2>What it does</h2><p>Sign up, log in and save notes. Behind that, passwords are never stored as plain text, guessing is slowed down and each person sees only their own notes. It runs on your computer and keeps the data there.</p><h3>Good to know</h3><div class="item" data-reveal><strong>Where are my notes?</strong><div>In the data folder inside notes-api. Delete that folder to erase everything.</div></div><div class="item" data-reveal><strong>Who can open it?</strong><div>Only your own computer. It does not accept visitors from the network.</div></div><div class="item" data-reveal><strong>Is it ready for real secrets?</strong><div>No. It is a learning project: notes are not encrypted on disk and there is no password reset.</div></div></section>
+<section id="install" class="wrap"><h2>Install it on your computer</h2><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true">Windows</button><button type="button" role="tab" aria-selected="false">Mac or Linux</button></div><div role="tabpanel"><ol class="steps"><li><h4>Install Node.js</h4><p>Get the <b>LTS</b> version from <a href="https://nodejs.org/">nodejs.org</a> and click through the installer.</p></li><li><h4>Download the project</h4><p><a class="btn main" href="https://github.com/PrashPrash-do/work/archive/refs/heads/main.zip">Download the ZIP file</a></p><p>Unzip it. On Windows, right-click the file and choose <b>Extract All</b>. You get a folder called <b>work-main</b>.</p></li><li><h4>Start it</h4><p>Open <b>work-main</b>, then <b>notes-api</b>, and double-click <b>start-windows.bat</b>. The first start downloads what it needs.</p></li><li><h4>Open the app</h4><p>When the window says it is running, open <a href="http://localhost:3000">localhost:3000</a>. Keep the window open while you use it.</p></li></ol></div><div role="tabpanel" hidden><ol class="steps"><li><h4>Install Node.js</h4><p>Get the <b>LTS</b> version from <a href="https://nodejs.org/">nodejs.org</a> and click through the installer.</p></li><li><h4>Download the project</h4><p><a class="btn main" href="https://github.com/PrashPrash-do/work/archive/refs/heads/main.zip">Download the ZIP file</a></p><p>Unzip it. On Windows, right-click the file and choose <b>Extract All</b>. You get a folder called <b>work-main</b>.</p></li><li><h4>Open a terminal in the folder</h4><p>Open the <b>Terminal</b> app, type <code>cd </code> with a space, drag the <b>notes-api</b> folder (inside work-main) onto the window and press Enter.</p></li><li><h4>Start it</h4><div class="code"><pre>npm install
+npm start</pre><button type="button" class="copy">Copy</button></div></li><li><h4>Open the app</h4><p>Open <a href="http://localhost:3000">localhost:3000</a>. Press Ctrl+C in the terminal to stop.</p></li></ol></div></section>
+<section id="help" class="wrap"><h2>Questions and fixes</h2><details><summary>Why is there no live demo here?</summary><p>This app needs a server to keep accounts and notes. Running it yourself takes a few minutes.</p></details><details><summary>It says the port is in use</summary><p>Another program is using port 3000. Close it, or close an older copy of this app.</p></details></section>
+</main>
+<footer><div class="wrap"><p>More security projects: <a href="../phishing/">Phishing email analyzer</a><a href="../logs/">SSH log triage</a><a href="../soc-lab/">SOC home lab</a></p><p>Built by Prashanth Gowda S. Source code is <a href="https://github.com/PrashPrash-do/work/tree/main/notes-api">on GitHub</a>.</p></div></footer>
+<script src="../guide.js"></script>
+
+</body>
+</html>

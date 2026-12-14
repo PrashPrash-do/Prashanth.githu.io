@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'">
+<title>SOC home lab</title>
+<meta name="description" content="Attack your own practice computer and watch the alarm go off.">
+<link rel="stylesheet" href="../tool.css">
+</head>
+<body style="--accent:#8a3b12">
+<nav class="top"><div class="wrap"><a href="../">All projects</a><span><a href="#what">What it does</a><a href="#install">Install</a><a href="#help">Help</a></span></div></nav>
+<header><div class="wrap hero"><div><h1>SOC home lab</h1><p>Attack your own practice computer and watch the alarm go off.</p><a class="btn main" href="#install">Install it</a><a class="btn" href="https://github.com/PrashPrash-do/work/archive/refs/heads/main.zip">Download</a></div><ul class="demo" aria-label="Example"><li style="--i:0"><span>labtest1 failed to log in</span><b>rule 5710</b></li><li style="--i:1"><span>Password wrong again and again</span><b>rule 5760</b></li><li style="--i:2"><span>Many failures from one address</span><b>brute force</b></li><li style="--i:3"><span>Then a login succeeds</span><b>high alert</b></li></ul></div></header>
+<main>
+
+<section id="what" class="wrap"><h2>What it does</h2><p>A SOC is a team that watches for attacks. This lab gives you a small version at home using Wazuh, a free monitoring program. <b>The rule files in this project have not yet been run on a live Wazuh server</b>, so you may need to adjust them.</p><p>You need a computer that can give a virtual machine 4 processors, 8 GB of memory and 50 GB of disk. Allow an evening.</p><h3>Reading the results</h3><div class="item" data-reveal><strong>5710</strong><div>Someone tried a user name that does not exist.</div></div><div class="item" data-reveal><strong>5760</strong><div>A wrong password was entered.</div></div><div class="item" data-reveal><strong>100100 and 100101</strong><div>The rules from this project: repeated failures, then a success.</div></div></section>
+<section id="install" class="wrap"><h2>Install it on your computer</h2><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true">Any computer</button></div><div role="tabpanel"><ol class="steps"><li><h4>Make a practice computer</h4><p>Install <a href="https://www.virtualbox.org/wiki/Downloads">VirtualBox</a>, then create a virtual machine with <a href="https://ubuntu.com/download/server">Ubuntu Server 24.04</a>: 4 processors, 8 GB memory, 50 GB disk. The steps below are typed inside that machine.</p></li><li><h4>Install the basics</h4><div class="code"><pre>sudo apt update
+sudo apt install -y curl unzip openssh-server</pre><button type="button" class="copy">Copy</button></div></li><li><h4>Install Wazuh</h4><p>This is the command from <a href="https://documentation.wazuh.com/current/quickstart.html">Wazuh's quickstart</a>. Write down the admin password it prints.</p><div class="code"><pre>curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh &amp;&amp; sudo bash ./wazuh-install.sh -a</pre><button type="button" class="copy">Copy</button></div></li><li><h4>Download the lab files</h4><div class="code"><pre>curl -L -o lab.zip https://github.com/PrashPrash-do/work/archive/refs/heads/main.zip
+unzip lab.zip
+cd work-main/soc-lab</pre><button type="button" class="copy">Copy</button></div></li><li><h4>Add the rules</h4><p>The first line keeps a backup of the old file.</p><div class="code"><pre>sudo cp /var/ossec/etc/rules/local_rules.xml ~/local_rules.backup
+sudo cp local_rules.xml /var/ossec/etc/rules/local_rules.xml
+sudo systemctl restart wazuh-manager</pre><button type="button" class="copy">Copy</button></div></li><li><h4>Run the practice attack</h4><p>Find the machine's address with <code>hostname -I</code>, then use it below. Only attack machines you own.</p><div class="code"><pre>bash simulate.sh YOUR-VM-ADDRESS</pre><button type="button" class="copy">Copy</button></div></li><li><h4>Test the two project rules</h4><p>Make a throwaway user and log in as it. Type a wrong password eight times within two minutes (the command asks three times, so run it again when it stops), then the right one.</p><div class="code"><pre>sudo adduser labvictim
+ssh labvictim@YOUR-VM-ADDRESS</pre><button type="button" class="copy">Copy</button></div><p>Afterwards, type <code>exit</code> and remove the user.</p><div class="code"><pre>sudo deluser --remove-home labvictim</pre><button type="button" class="copy">Copy</button></div></li><li><h4>See the alarms</h4><p>Open <code>https://YOUR-VM-ADDRESS</code> in a browser and log in as <b>admin</b>. The certificate warning is expected. Search the events for the rule numbers below.</p></li><li><h4>Write what happened</h4><p>Fill in <b>incident-report.md</b> with screenshots. That report is what you show in an interview.</p></li></ol></div></section>
+<section id="help" class="wrap"><h2>Questions and fixes</h2><details><summary>No alarms appear</summary><p>Wait a minute, check the time range in the dashboard, and run sudo systemctl status wazuh-manager to see whether it restarted cleanly.</p></details><details><summary>Is this safe?</summary><p>Yes, if you keep the virtual machine on a host-only network and only aim the script at it. The script refuses public addresses.</p></details></section>
+</main>
+<footer><div class="wrap"><p>More security projects: <a href="../phishing/">Phishing email analyzer</a><a href="../logs/">SSH log triage</a><a href="../notes/">Secure Notes</a></p><p>Built by Prashanth Gowda S. Source code is <a href="https://github.com/PrashPrash-do/work/tree/main/soc-lab">on GitHub</a>.</p></div></footer>
+<script src="../guide.js"></script>
+
+</body>
+</html>
