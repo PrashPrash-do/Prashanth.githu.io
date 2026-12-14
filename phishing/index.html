@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'">
 <title>Phishing email analyzer</title>
-<meta name="description" content="Paste an email's full source and see why it looks suspicious. A low score does not prove an email is safe.">
+<meta name="description" content="Got a strange email? See what gives it away before you click anything.">
 <link rel="stylesheet" href="../tool.css">
 </head>
-<body>
-<header><div class="wrap"><a href="../">All projects</a><h1>Phishing email analyzer</h1><p>Paste an email's full source and see why it looks suspicious. A low score does not prove an email is safe.</p></div></header>
-<main class="wrap">
-<textarea id="input" aria-label="Email source (in Gmail: menu, then Show original)" placeholder="Email source (in Gmail: menu, then Show original)" spellcheck="false"></textarea>
-<div class="row"><button class="main" id="run">Check email</button><button id="bad">Load a phishing sample</button><button id="good">Load a clean sample</button></div>
-<p id="status" role="status"></p>
-<div id="out"></div>
+<body style="--accent:#2438e8">
+<nav class="top"><div class="wrap"><a href="../">All projects</a><span><a href="#try">Try it</a><a href="#what">What it does</a><a href="#install">Install</a><a href="#help">Help</a></span></div></nav>
+<header><div class="wrap hero"><div><h1>Phishing email analyzer</h1><p>Got a strange email? See what gives it away before you click anything.</p><a class="btn main" href="#try">Try it now</a><a class="btn" href="https://github.com/PrashPrash-do/work/archive/refs/heads/main.zip">Download</a></div><ul class="demo" aria-label="Example"><li style="--i:0"><span>From: help@paypa1-secure.example</span><b>fake brand name</b></li><li style="--i:1"><span>Reply-To: collect@mailbox.example</span><b>replies go elsewhere</b></li><li style="--i:2"><span>Your account is suspended!</span><b>pressure</b></li><li style="--i:3"><span>Link says paypal.com, opens 198.51.100.7</span><b>hidden address</b></li></ul></div></header>
+<main>
+<section id="try" class="wrap"><h2>Try it here</h2><p>The Python runs inside your browser, so what you paste is not uploaded.</p><textarea id="input" aria-label="Email source (in Gmail: menu, then Show original)" placeholder="Email source (in Gmail: menu, then Show original)" spellcheck="false"></textarea><div class="row"><button class="btn main" id="run">Check email</button><button class="btn" id="bad">Load a phishing sample</button><button class="btn" id="good">Load a clean sample</button></div><p id="status" role="status"></p><div id="out"></div></section>
+<section id="what" class="wrap"><h2>What it does</h2><p>Phishing is a fake message that tries to steal your password or money. This tool reads an email and lists the warning signs in plain words, with a score out of 100.</p><h3>Reading the results</h3><div class="item" data-reveal><strong>50 to 100</strong><div>Likely phishing. Do not click links, open files or reply.</div></div><div class="item" data-reveal><strong>25 to 49</strong><div>Suspicious. Check with the sender using a number or website you already know.</div></div><div class="item" data-reveal><strong>0 to 24</strong><div>No strong signs found. This does not prove the email is safe.</div></div></section>
+<section id="install" class="wrap"><h2>Install it on your computer</h2><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true">Windows</button><button type="button" role="tab" aria-selected="false">Mac or Linux</button></div><div role="tabpanel"><ol class="steps"><li><h4>Install Python</h4><p>Get it from <a href="https://www.python.org/downloads/">python.org/downloads</a>. On Windows, tick <b>Add python.exe to PATH</b> on the first screen.</p></li><li><h4>Download the project</h4><p><a class="btn main" href="https://github.com/PrashPrash-do/work/archive/refs/heads/main.zip">Download the ZIP file</a></p><p>Unzip it. On Windows, right-click the file and choose <b>Extract All</b>. You get a folder called <b>work-main</b>.</p></li><li><h4>Start it</h4><p>Open <b>work-main</b>, then <b>phishing-analyzer</b>, and double-click <b>start-windows.bat</b>. Your browser opens the tool. If the page does not load, refresh it.</p></li></ol></div><div role="tabpanel" hidden><ol class="steps"><li><h4>Install Python</h4><p>Get it from <a href="https://www.python.org/downloads/">python.org/downloads</a>. On Windows, tick <b>Add python.exe to PATH</b> on the first screen.</p></li><li><h4>Download the project</h4><p><a class="btn main" href="https://github.com/PrashPrash-do/work/archive/refs/heads/main.zip">Download the ZIP file</a></p><p>Unzip it. On Windows, right-click the file and choose <b>Extract All</b>. You get a folder called <b>work-main</b>.</p></li><li><h4>Open a terminal in the folder</h4><p>Open the <b>Terminal</b> app, type <code>cd </code> with a space, drag the <b>phishing-analyzer</b> folder (inside work-main) onto the window and press Enter.</p></li><li><h4>Start it</h4><div class="code"><pre>python3 app.py</pre><button type="button" class="copy">Copy</button></div><p>Open <a href="http://localhost:8000">localhost:8000</a> in your browser. Press Ctrl+C in the terminal to stop.</p></li></ol></div></section>
+<section id="help" class="wrap"><h2>Questions and fixes</h2><details><summary>Is my email sent anywhere?</summary><p>No. On this page it is checked inside your browser. The downloaded version checks it on your own computer.</p></details><details><summary>How do I get the email source?</summary><p>In Gmail, open the email, click the three dots and choose Show original. Copy everything. Remove private details first.</p></details><details><summary>Can it miss a fake email?</summary><p>Yes. It follows fixed rules and does not look up lists of known bad websites.</p></details></section>
 </main>
-<footer class="wrap">The Python runs inside your browser, so what you paste is not uploaded. Built by Prashanth Gowda S.</footer>
+<footer><div class="wrap"><p>More security projects: <a href="../logs/">SSH log triage</a><a href="../notes/">Secure Notes</a><a href="../soc-lab/">SOC home lab</a></p><p>Built by Prashanth Gowda S. Source code is <a href="https://github.com/PrashPrash-do/work/tree/main/phishing-analyzer">on GitHub</a>.</p></div></footer>
+<script src="../guide.js"></script>
 <script type="module">
 import { python, el } from '../py.js';
 const $ = (id) => document.getElementById(id);
@@ -32,8 +34,8 @@ $('bad').onclick = load('sample_phish.eml'); $('good').onclick = load('sample_cl
 $('run').onclick = () => run('analyzer.py', (py) => {
   const r = JSON.parse(py.runPython('import json, analyzer; json.dumps(analyzer.analyze(raw))'));
   const meter = el('div', '', 'meter'), bar = el('i'); meter.append(bar);
-  bar.style.background = r.score >= 50 ? 'var(--red)' : r.score >= 25 ? 'var(--amber)' : '#2f9e6e';
-  $('out').append(el('h2', r.verdict + ' (' + r.score + '/100)'), meter);
+  bar.style.background = r.score >= 50 ? '#c01e36' : r.score >= 25 ? '#ffd23f' : '#2f9e6e';
+  $('out').append(el('h3', r.verdict + ' (' + r.score + '/100)'), meter);
   r.findings.forEach((f, i) => { const d = el('div', '', 'item'); d.style.animationDelay = i * 90 + 'ms'; d.append(el('span', '+' + f.points, 'tag suspicious'), el('strong', f.title), el('div', f.detail)); $('out').append(d); });
   requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = r.score + '%')));
 });
