@@ -1,48 +1,75 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prashanth Gowda S</title>
-<meta name="description" content="Cyber security graduate and full-stack developer in Bengaluru.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prashanth Gowda S: projects</title>
+<meta name="description" content="Live projects by Prashanth Gowda S, cyber security graduate and full-stack developer in Bengaluru.">
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.5}
-main{max-width:900px;margin:auto;padding:24px 16px}a{color:#a5b4fc}h1{margin-bottom:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-article{background:#1e293b;border-radius:12px;padding:16px}article h3{margin:0 0 6px}small{color:#94a3b8}
+:root{--ink:#111418;--paper:#eef1ea;--blue:#2438e8;--lime:#c8f24a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+header{background:var(--blue);color:#fff;padding:72px 0 0;overflow:hidden}
+h1{font-size:clamp(3rem,10vw,7.5rem);line-height:.92;letter-spacing:-.05em;margin:0}
+h1 span{display:inline-block;animation:up .8s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes up{from{opacity:0;transform:translateY(.8em) rotate(8deg)}}
+header p{font-size:1.25rem;max-width:44ch;margin:24px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:48px}
+.links a{border:2px solid #fff;border-radius:99px;padding:8px 18px;text-decoration:none;font-weight:600;transition:.2s}.links a:hover{background:var(--lime);border-color:var(--lime);color:var(--ink);transform:translateY(-3px)}
+.ticker{background:var(--lime);color:var(--ink);white-space:nowrap;overflow:hidden;padding:10px 0;font-weight:700}.ticker div{display:inline-block;animation:run 24s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;margin:64px 0 24px}
+.grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.card{display:block;background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .3s cubic-bezier(.2,1.6,.4,1),box-shadow .3s,opacity .6s,translate .6s}
+.card:hover,.card:focus-visible{transform:translate(-6px,-6px);box-shadow:10px 10px 0 var(--ink)}
+.shot{overflow:hidden;aspect-ratio:8/5;border-bottom:2px solid var(--ink)}.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s}.card:hover img{transform:scale(1.07)}
+.card div:last-child{padding:18px 20px}.card h3{margin:0;font-size:1.5rem}.card p{margin:4px 0 8px}.card small{color:#55606b}
+.open{float:right;background:var(--lime);border-radius:99px;padding:3px 14px;font-weight:700}
+.code{list-style:none;padding:0;margin:0}.code a{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 4px;border-top:2px solid var(--ink);text-decoration:none;transition:.2s}.code a:hover{background:var(--lime);padding-left:16px}
+.js [data-reveal]{opacity:0;translate:0 40px}.js [data-reveal].in{opacity:1;translate:0}
+footer{margin-top:72px;background:var(--ink);color:#fff;padding:36px 0;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js [data-reveal]{opacity:1;translate:0}}
 </style>
 </head>
 <body>
-<main>
-<h1>Prashanth Gowda S</h1>
-<p>Cyber security graduate and full-stack developer, Bengaluru.<br>
-<a href="mailto:prashanthjd11@gmail.com">Email</a> · <a href="https://linkedin.com/in/prashanth-gowda-s-74b771254">LinkedIn</a> · <a href="https://github.com/PrashPrash-do">GitHub</a></p>
-<h2>Projects</h2>
-<div class="grid" id="projects"></div>
+<header>
+  <div class="wrap">
+    <h1 aria-label="Prashanth Gowda S"><span>Prashanth</span> <span style="animation-delay:.12s">Gowda&nbsp;S</span></h1>
+    <p>Cyber security graduate and full-stack developer in Bengaluru. Everything below opens and works in your browser.</p>
+    <nav class="links"><a href="#live">See the projects</a><a href="mailto:prashanthjd11@gmail.com">Email me</a><a href="https://linkedin.com/in/prashanth-gowda-s-74b771254">LinkedIn</a><a href="https://github.com/PrashPrash-do">GitHub</a></nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick">React / TypeScript / Node.js / Python / PostgreSQL / Supabase / Vite / Cyber security / </div></div>
+</header>
+<main class="wrap">
+  <h2 id="live">Live projects</h2>
+  <div class="grid" id="grid"></div>
+  <h2>Security and server projects</h2>
+  <ul class="code">
+    <li data-reveal><a href="https://github.com/PrashPrash-do/work/tree/main/phishing-analyzer"><strong>Phishing email analyzer</strong><span>Explains why an email looks suspicious. Python.</span></a></li>
+    <li data-reveal><a href="https://github.com/PrashPrash-do/work/tree/main/notes-api"><strong>Secure notes API</strong><span>Roles, hashed passwords, rate-limited login. Node.js.</span></a></li>
+    <li data-reveal><a href="https://github.com/PrashPrash-do/work/tree/main/log-triage"><strong>Log triage assistant</strong><span>Sorts SSH events and measures its own errors. Python.</span></a></li>
+    <li data-reveal><a href="https://github.com/PrashPrash-do/work/tree/main/soc-lab"><strong>SOC home lab</strong><span>Detection rules and an incident report template. Wazuh.</span></a></li>
+  </ul>
 </main>
+<footer>Built by Prashanth Gowda S.</footer>
 <script>
-// After you deploy a project, paste its address into "live".
 const projects = [
-  { name: 'ProFit AI', text: 'Fitness app with AI meal scanning, AI coach and row-level security.', tech: 'React, Supabase, Gemini', code: 'https://github.com/PrashPrash-do/fitlife/tree/profit-ai', live: '' },
-  { name: 'Phishing Email Analyzer', text: 'Explains why an email looks like phishing.', tech: 'Python', code: 'https://github.com/PrashPrash-do/work/tree/new-projects/phishing-analyzer', live: '' },
-  { name: 'Secure Notes', text: 'Notes API with roles, hashed passwords and rate-limited login.', tech: 'Node.js, PostgreSQL', code: 'https://github.com/PrashPrash-do/work/tree/new-projects/notes-api', live: '' },
-  { name: 'Log Triage Assistant', text: 'Sorts SSH login events and measures its own error rate.', tech: 'Python', code: 'https://github.com/PrashPrash-do/work/tree/new-projects/log-triage', live: '' },
-  { name: 'TaskFlow', text: 'Task manager with progress tracking and dark mode.', tech: 'React, Tailwind CSS', code: 'https://github.com/PrashPrash-do/todo-list-app', live: 'https://prashprash-do.github.io/todo-list-app/' },
-  { name: 'Live Chat', text: 'Real-time chat with online count and typing indicator.', tech: 'Node.js, Socket.IO', code: 'https://github.com/PrashPrash-do/chat-app--built--by--prashanth/tree/finish-website', live: '' },
-  { name: 'IoT Health Monitor', text: 'Dashboard of simulated vital signs with CSV export.', tech: 'React, TypeScript', code: '', live: '' },
-  { name: 'TravelNest', text: 'Demo travel booking app.', tech: 'React, TypeScript', code: '', live: '' },
-  { name: 'LavaValue', text: 'Demo online store with search and cart.', tech: 'React, TypeScript', code: '', live: '' },
+  ['ProFit AI', 'Fitness app with meal scanning and an AI coach.', 'React, Supabase, Gemini', 'https://prashprash-do.github.io/fitlife/', 'profit'],
+  ['Vitals monitor', 'Live waveforms and alarms on simulated patient data.', 'React, TypeScript, Canvas', './health/', 'health'],
+  ['TravelNest', 'Pick a route on an animated map and get a fare.', 'React, TypeScript, SVG', './travel/', 'travel'],
+  ['LavaValue', 'Demo shop with filters, saved items and a cart.', 'React, TypeScript', './shop/', 'shop'],
+  ['Sumanth Car Rentals', 'Tour site with a WhatsApp trip planner.', 'React, TypeScript', './cars/', 'cars'],
+  ['TaskFlow', 'Task manager with progress tracking and dark mode.', 'React, Tailwind CSS', 'https://prashprash-do.github.io/todo-list-app/', 'tasks'],
 ];
-for (const p of projects) {
-  const card = document.createElement('article');
-  card.innerHTML = '<h3></h3><p></p><small></small><p></p>';
-  card.querySelector('h3').textContent = p.name;
-  card.querySelector('p').textContent = p.text;
-  card.querySelector('small').textContent = p.tech;
-  for (const [label, url] of [['Live demo', p.live], ['Code', p.code]]) {
-    if (url) card.lastChild.append(Object.assign(document.createElement('a'), { href: url, textContent: label }), ' ');
-  }
-  document.getElementById('projects').append(card);
+const grid = document.getElementById('grid');
+for (const [name, text, tech, url, img] of projects) {
+  grid.insertAdjacentHTML('beforeend', `<a class="card" data-reveal href="${url}"><div class="shot"><img src="img/${img}.webp" alt="Screenshot of ${name}" loading="lazy" width="720" height="450"></div><div><span class="open">Open</span><h3>${name}</h3><p>${text}</p><small>${tech}</small></div></a>`);
 }
+document.getElementById('tick').textContent = document.getElementById('tick').textContent.repeat(4);
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 </script>
 </body>
 </html>
