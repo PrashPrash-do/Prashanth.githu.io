@@ -36,7 +36,7 @@ h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:
 .says.pop{animation:pop .4s cubic-bezier(.3,1.6,.4,1)}@keyframes pop{from{scale:.96;opacity:.3}}
 textarea.busy{background:linear-gradient(#0000,#5ee0ff55,#0000) 0 -60px/100% 60px no-repeat #0f1726;animation:scan 1s linear infinite}@keyframes scan{to{background-position:0 260px}}
 .col{transition:translate .3s,box-shadow .3s}.col:hover{translate:0 -6px;box-shadow:0 18px 30px -20px var(--k)}
-.col:has([data-c=incident] .card){animation:alarm 1.2s ease-in-out 3}@keyframes alarm{50%{box-shadow:0 0 0 6px #ff6b6b66}}
+.col:has([data-c=incident] .card){animation:alarm 1.2s ease-in-out 3}@keyframes alarm{50%{box-shadow:0 0 0 6px #ff6b6b66}}.col{position:relative}.col::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgb(94 224 255/.22),transparent 70%)}.col:hover::after{opacity:1}.says{position:relative}.says::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgb(94 160 255/.22),transparent 70%)}.says:hover::after{opacity:1}.btn.go{position:relative;overflow:hidden;isolation:isolate}.btn.go::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.6) 50%,transparent 65%) 0 0/250% 100%;animation:shimmer 2.8s linear infinite}@keyframes shimmer{from{background-position:150% 0}to{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scribble path{stroke-dashoffset:0}.mail.shown mark{background-size:100% 100%}}</style>
 </head>
 <body>
@@ -83,6 +83,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 const says=document.querySelector('.says'),ta=document.getElementById('input');
 document.querySelectorAll('.line button').forEach(b=>b.addEventListener('click',()=>{says.classList.remove('pop');void says.offsetWidth;says.classList.add('pop')}));
-new MutationObserver(()=>ta.classList.toggle('busy',document.getElementById('run').disabled)).observe(document.getElementById('run'),{attributes:true});})();</script>
+new MutationObserver(()=>ta.classList.toggle('busy',document.getElementById('run').disabled)).observe(document.getElementById('run'),{attributes:true});document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.col, .says');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.x+'px');t.style.setProperty('--my',e.clientY-r.y+'px')});})();</script>
 </body>
 </html>
