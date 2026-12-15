@@ -35,7 +35,7 @@ h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:
 .slip::before{animation:tape .6s cubic-bezier(.3,1.8,.4,1) both}@keyframes tape{from{scale:0 1}}
 .tries i.used{animation:pop .4s cubic-bezier(.3,2,.4,1)}@keyframes pop{from{scale:2}}
 .shake{animation:shake .5s}@keyframes shake{20%,60%{translate:-10px}40%,80%{translate:10px}}
-.btn{transition:translate .2s,box-shadow .2s}.btn:hover{translate:-3px -3px;box-shadow:5px 5px 0 #f4d98a}
+.btn{transition:translate .2s,box-shadow .2s}.btn:hover{translate:-3px -3px;box-shadow:5px 5px 0 #f4d98a}.slip{position:relative}.slip::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgb(244 217 138/.22),transparent 70%)}.slip:hover::after{opacity:1}a.btn{position:relative;overflow:hidden;isolation:isolate}a.btn::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.6) 50%,transparent 65%) 0 0/250% 100%;animation:shimmer 2.8s linear infinite}@keyframes shimmer{from{background-position:150% 0}to{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scribble path{stroke-dashoffset:0}.mail.shown mark{background-size:100% 100%}}</style>
 </head>
 <body>
@@ -68,6 +68,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 const saved=document.getElementById('saved'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let last='',timer;
 new MutationObserver(()=>{const t=saved.textContent;if(calm||timer||t===last||!t.includes(':'))return;last=t;let i=0;timer=setInterval(()=>{i+=7;saved.textContent=t.slice(0,i)+[...t.slice(i)].map(()=>'0123456789abcdef'[Math.random()*16|0]).join('');if(i>=t.length){clearInterval(timer);saved.textContent=t;setTimeout(()=>timer=0)}},28)}).observe(saved,{childList:true});
-document.getElementById('guess').addEventListener('click',()=>{const m=document.getElementById('guessed');if(!m.textContent.startsWith('Blocked'))return;const s=m.closest('.slip');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')});})();</script>
+document.getElementById('guess').addEventListener('click',()=>{const m=document.getElementById('guessed');if(!m.textContent.startsWith('Blocked'))return;const s=m.closest('.slip');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')});document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.slip');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.x+'px');t.style.setProperty('--my',e.clientY-r.y+'px')});})();</script>
 </body>
 </html>
