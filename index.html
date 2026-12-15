@@ -82,9 +82,11 @@ const projects = [
   ['Car Rentals', 'Tour site with a WhatsApp trip planner.', 'React, TypeScript', './cars/', 'cars'],
   ['TaskFlow', 'Task manager with progress tracking and dark mode.', 'React, Tailwind CSS', 'https://prashprash-do.github.io/todo-list-app/', 'tasks'],
 ];
+// Real photos for two cards (Unsplash License); the screenshot is used if a photo cannot load.
+const cover = { travel: 'https://images.unsplash.com/photo-1782831716671-e03b43aa0d27?auto=format&fit=crop&w=900&q=70', shop: 'https://images.unsplash.com/photo-1547932087-59a8f2be576e?auto=format&fit=crop&w=900&q=70' };
 const grid = document.getElementById('grid');
 for (const [name, text, tech, url, img] of projects) {
-  grid.insertAdjacentHTML('beforeend', `<a class="card" data-reveal href="${url}"><div class="shot"><img src="img/${img}.webp" alt="Screenshot of ${name}" loading="lazy" width="720" height="450"></div><div><span class="open">Open</span><h3>${name}</h3><p>${text}</p><small>${tech}</small></div></a>`);
+  grid.insertAdjacentHTML('beforeend', `<a class="card" data-reveal href="${url}"><div class="shot"><img src="${cover[img] || `img/${img}.webp`}" onerror="this.onerror=null;this.src='img/${img}.webp'" alt="${name}" loading="lazy" width="720" height="450"></div><div><span class="open">Open</span><h3>${name}</h3><p>${text}</p><small>${tech}</small></div></a>`);
 }
 document.getElementById('tick').textContent = document.getElementById('tick').textContent.repeat(4);
 document.documentElement.classList.add('js');
