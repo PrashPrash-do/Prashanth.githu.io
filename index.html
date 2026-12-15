@@ -42,6 +42,7 @@ header{position:relative;isolation:isolate}header::before{content:'';position:ab
 .grid .card:first-child::before{content:'';position:absolute;inset:0;z-index:2;border-radius:16px;padding:4px;background:conic-gradient(from var(--beam),transparent 0 72%,#c8f24a 90%,#2438e8);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:beam 4s linear infinite;pointer-events:none}@keyframes beam{to{--beam:360deg}}
 .code{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.code a{flex-direction:column;justify-content:flex-start;gap:4px;height:100%;border:2px solid var(--ink);border-radius:18px;padding:22px;position:relative;background:#fff}.code a:hover{padding-left:22px;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),rgb(200 242 74/.8),#fff 70%)}.code strong{font-size:1.25rem}
 @media(prefers-reduced-motion:reduce){header::before,.grid .card:first-child::before{animation:none}}
+.src{display:flex;flex-wrap:wrap;gap:10px}.src a{border:2px solid var(--ink);border-radius:99px;padding:6px 16px;text-decoration:none;background:#fff}.src a:hover{background:var(--lime)}
 </style>
 </head>
 <body>
@@ -64,6 +65,12 @@ header{position:relative;isolation:isolate}header::before{content:'';position:ab
     <li data-reveal><a href="./logs/"><strong>SSH log triage</strong><span>Try it live or install it. Sorts SSH logins by risk.</span></a></li>
     <li data-reveal><a href="./soc-lab/"><strong>SOC home lab</strong><span>Step-by-step lab guide. Catch a practice attack with Wazuh.</span></a></li>
   </ul>
+  <h2>Client work</h2>
+  <ul class="code">
+    <li data-reveal><a href="https://versaproservices.in"><strong>VersaPro Services website</strong><span>Company website. I was a web developer intern there.</span></a></li>
+  </ul>
+  <h2>Source code</h2>
+  <p class="src"><a href="https://github.com/PrashPrash-do/fitlife">ProFit AI</a><a href="https://github.com/PrashPrash-do/digital-wellness-hub">Vitals monitor</a><a href="https://github.com/PrashPrash-do/travel-easy-find">TravelNest</a><a href="https://github.com/PrashPrash-do/lava-value-commerce-shop">LavaValue</a><a href="https://github.com/PrashPrash-do/wander-weaver-web">Car Rentals</a><a href="https://github.com/PrashPrash-do/todo-list-app">TaskFlow</a><a href="https://github.com/PrashPrash-do/work/tree/main/phishing-analyzer">Phishing analyzer</a><a href="https://github.com/PrashPrash-do/work/tree/main/notes-api">Secure Notes</a><a href="https://github.com/PrashPrash-do/work/tree/main/log-triage">SSH log triage</a><a href="https://github.com/PrashPrash-do/work/tree/main/soc-lab">SOC home lab</a><a href="https://github.com/PrashPrash-do/Prashanth.githu.io">This portfolio</a></p>
 </main>
 <footer>Built by Prashanth Gowda S.</footer>
 <script>
