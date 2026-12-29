@@ -39,22 +39,71 @@ footer{padding:40px 22px 60px;text-align:center;color:#aeb2bf}
 .gallery a{position:absolute;left:calc(50% - var(--w)/2);top:20px;width:var(--w);text-decoration:none;text-align:center;font-weight:700;font-size:.85rem}
 .gallery img{display:block;width:100%;aspect-ratio:390/800;object-fit:cover;object-position:top;border-radius:18px;border:1px solid #ffffff30;margin-bottom:8px;pointer-events:none}
 .hint{text-align:center;color:#aeb2bf;font-size:.9rem;margin-bottom:30px}
+/* richer layout */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap{max-width:1240px}
+.intro{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;min-height:100svh}
+.copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.intro h1{background:linear-gradient(100deg,#fff 35%,var(--a) 50%,#fff 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding-bottom:.08em}
+.intro .tag{font-size:.9rem;border:1px solid #ffffff30;border-radius:99px;padding:5px 16px;display:flex;gap:10px;align-items:center}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+.art{position:relative;height:min(78svh,660px);perspective:1200px;--x:0;--y:0}
+.f{position:absolute;width:40%;aspect-ratio:390/800;object-fit:cover;border-radius:30px;border:6px solid #23252e;box-shadow:0 30px 70px #000b;transition:transform .25s ease-out}
+.f1{left:2%;top:17%;transform:translate(calc(var(--x)*-14px),calc(var(--y)*-10px)) rotateY(24deg) rotate(-7deg)}
+.f3{right:2%;top:17%;transform:translate(calc(var(--x)*-14px),calc(var(--y)*-10px)) rotateY(-24deg) rotate(7deg)}
+.f2{left:29%;top:4%;width:42%;z-index:2;transform:translate(calc(var(--x)*22px),calc(var(--y)*16px))}
+.ring{position:absolute;inset:4% 0;margin:auto;aspect-ratio:1;max-width:100%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--a) 55%,transparent);animation:spin 40s linear infinite}
+.ring.two{inset:18% 0;border-style:solid;opacity:.35;animation-direction:reverse}
+.chip{position:absolute;z-index:3;background:#14161dcc;border:1px solid #ffffff30;border-radius:14px;padding:9px 16px;font-weight:700;font-size:.9rem;backdrop-filter:blur(10px);animation:bob 5s ease-in-out infinite}
+.c1{left:0;top:10%}.c2{right:0;top:66%;animation-delay:-1.6s}.c3{left:8%;bottom:4%;animation-delay:-3.2s}
+.ticker{margin:30px calc(50% - 50vw) 70px;overflow:hidden;border-block:1px solid #ffffff1f;padding:18px 0;white-space:nowrap}
+.ticker div{display:inline-block;animation:slide 30s linear infinite;font:700 1.7rem Chakra,sans-serif}
+.ticker span{margin-right:44px}.ticker span::after{content:'✦';color:var(--a);margin-left:44px}
+.title{text-align:center;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.cards a{display:flex;flex-direction:column;gap:10px;padding:24px;min-height:250px;border-radius:22px;text-decoration:none;border:1px solid #ffffff24;background:linear-gradient(160deg,#ffffff14,#ffffff05);transition:transform .3s,border-color .3s}
+.cards a:hover{transform:translateY(-8px);border-color:var(--a)}
+.cards b{font:700 1.8rem Chakra,monospace;color:var(--a)}.cards strong{font-size:1.2rem}.cards span{color:#aeb2bf}.cards em{margin-top:auto;font-style:normal;font-weight:700}
+.cta{margin-top:100px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;padding:70px 22px;border-radius:30px;border:1px solid #ffffff24;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--a) 30%,transparent),transparent 70%)}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{translate:0 -12px}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  .intro{display:flex;flex-direction:column;justify-content:center;padding-top:50px}
+  .art{width:100%;height:440px;overflow-x:clip}.f{border-width:4px;border-radius:22px}.chip{font-size:.75rem;padding:6px 10px}
+  .cards{grid-template-columns:1fr}.cards a{min-height:0}
+}
 @media(max-width:760px){
   .story{display:block}
   .stage{height:58svh;z-index:2;background:linear-gradient(#0b0c10 82%,transparent)}
   .phone{--h:54svh;border-radius:32px;padding:6px}.screen{border-radius:26px}
   .project{min-height:62svh;justify-content:flex-start;padding-top:24px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.phone{transform:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}*{transition:none!important;scroll-behavior:auto!important}.phone{transform:none!important}}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <main class="wrap">
   <header class="intro">
+    <div class="copy">
+    <p class="tag"><i></i>Open to developer and security roles</p>
     <h1>Prashanth<br>Gowda S</h1>
     <p>Full-stack developer and B.Tech Cyber Security student in Bengaluru. Scroll, and the phone shows each project I built.</p>
     <div class="row"><a class="btn solid" href="#work">See the work</a><a class="btn" href="mailto:prashanthjd11@gmail.com">Email me</a><a class="btn" href="https://linkedin.com/in/prashanth-gowda-s-74b771254">LinkedIn</a><a class="btn" href="https://github.com/PrashPrash-do">GitHub</a></div>
+    </div>
+    <div class="art" id="art" aria-hidden="true">
+      <div class="ring"></div><div class="ring two"></div>
+      <img class="f f1" src="img/health.webp" alt="">
+      <img class="f f2" src="img/profit.webp" alt="">
+      <img class="f f3" src="img/travel.webp" alt="">
+      <span class="chip c1">6 live projects</span><span class="chip c2">React + TypeScript</span><span class="chip c3">Cyber security</span>
+    </div>
   </header>
+  <div class="ticker" aria-label="Skills used in these projects"><div id="ticker"></div></div>
+  <h2 class="title">Everything, at a glance</h2>
   <div class="gallery" id="gallery" aria-label="All projects"></div>
   <p class="hint">Drag or swipe the gallery. Tap a screen to open it.</p>
   <div class="story" id="work">
@@ -63,12 +112,14 @@ footer{padding:40px 22px 60px;text-align:center;color:#aeb2bf}
   </div>
   <section class="more">
     <h2>Security projects</h2>
-    <ul>
-      <li><a href="https://prashprash-do.github.io/ai-security-lab/"><strong>AI security lab</strong><span>Attack a chatbot and an agent in your browser</span></a></li>
-      <li><a href="../notes/"><strong>Secure Notes</strong><span>Safe login and private notes</span></a></li>
-      <li><a href="../logs/"><strong>SSH log triage</strong><span>Sorts SSH logins by risk</span></a></li>
-      <li><a href="../soc-lab/"><strong>SOC home lab</strong><span>Catch a practice attack with Wazuh</span></a></li>
-    </ul>
+    <div class="cards">
+      <a href="https://prashprash-do.github.io/ai-security-lab/"><b aria-hidden="true">&gt;_</b><strong>AI security lab</strong><span>Attack a chatbot and an agent in your browser</span><em>Open &rarr;</em></a>
+      <a href="../notes/"><b aria-hidden="true">{ }</b><strong>Secure Notes</strong><span>Safe login and private notes</span><em>Open &rarr;</em></a>
+      <a href="../logs/"><b aria-hidden="true">#!</b><strong>SSH log triage</strong><span>Sorts SSH logins by risk</span><em>Open &rarr;</em></a>
+      <a href="../soc-lab/"><b aria-hidden="true">(!)</b><strong>SOC home lab</strong><span>Catch a practice attack with Wazuh</span><em>Open &rarr;</em></a>
+    </div>
+    <div class="cta"><h2>Let's build something.</h2><p>I'm looking for full-stack and security roles in Bengaluru.</p>
+      <a class="btn solid" href="mailto:prashanthjd11@gmail.com">Email me</a></div>
   </section>
 </main>
 <footer>Built by Prashanth Gowda S. <a href="../">Classic portfolio</a></footer>
@@ -140,7 +191,33 @@ let last=performance.now();
   requestAnimationFrame(drift);
 })(last);
 arc();
-addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+// Skills ticker (two copies so it loops seamlessly).
+const skills=['React','TypeScript','JavaScript','Python','Supabase','Canvas','SVG','Cyber security'];
+document.getElementById('ticker').innerHTML=[...skills,...skills].map(k=>`<span>${k}</span>`).join('');
+// Hero screens lean toward the mouse.
+const art=document.getElementById('art');
+addEventListener('pointermove',e=>{
+  if(still||e.pointerType!=='mouse')return;
+  art.style.setProperty('--x',e.clientX/innerWidth*2-1);art.style.setProperty('--y',e.clientY/innerHeight*2-1);
+},{passive:true});
+// Background: slowly drifting points joined by faint lines.
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');let dots=[];
+function size(){
+  const r=Math.min(devicePixelRatio||1,2);bg.width=innerWidth*r;bg.height=innerHeight*r;bx.setTransform(r,0,0,r,0,0);
+  dots=Array.from({length:Math.min(90,innerWidth/15|0)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,u:(Math.random()-.5)*.25,v:(Math.random()-.5)*.25}));
+}
+function sky(){
+  bx.clearRect(0,0,innerWidth,innerHeight);
+  const color=projects[Math.max(current,0)][5];bx.fillStyle=color;bx.strokeStyle=color;
+  dots.forEach((d,i)=>{
+    if(!still){d.x=(d.x+d.u+innerWidth)%innerWidth;d.y=(d.y+d.v+innerHeight)%innerHeight}
+    bx.globalAlpha=.55;bx.fillRect(d.x,d.y,2,2);
+    for(let j=i+1;j<dots.length;j++){const e=dots[j],l=Math.hypot(d.x-e.x,d.y-e.y);if(l<120){bx.globalAlpha=(1-l/120)*.2;bx.beginPath();bx.moveTo(d.x,d.y);bx.lineTo(e.x,e.y);bx.stroke()}}
+  });
+  if(!still)requestAnimationFrame(sky);
+}
+addEventListener('resize',()=>{size();if(still)sky()});size();
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();sky();
 </script>
 </body>
 </html>
