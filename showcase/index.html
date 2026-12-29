@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prashanth Gowda S: project showcase</title>
+<meta name="description" content="Scroll through live projects by Prashanth Gowda S, a full-stack developer and cyber security student in Bengaluru.">
+<style>
+@font-face{font-family:Chakra;src:url(../fonts/chakra-petch-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Plex;src:url(../fonts/ibm-plex-sans-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(../fonts/ibm-plex-sans-700.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{--a:#c8ff3d;background:#0b0c10;color:#f2f3f7;font:17px/1.6 Plex,system-ui,sans-serif;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 60vmax at 75% 40%,color-mix(in srgb,var(--a) 22%,transparent),transparent 65%);transition:background .6s}
+a{color:inherit}:focus-visible{outline:3px solid var(--a);outline-offset:4px}
+h1,h2{font-family:Chakra,system-ui,sans-serif;line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(2.8rem,9vw,6.5rem)}h2{font-size:clamp(2rem,5vw,3.4rem)}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+.intro{min-height:88svh;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.intro p{max-width:46ch;font-size:1.2rem;color:#c3c6d1}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid #ffffff40;border-radius:99px;padding:9px 20px;text-decoration:none;font-weight:700;background:#ffffff0d}
+.btn.solid{background:var(--a);border-color:var(--a);color:#0b0c10}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;order:2;perspective:1100px}
+.phone{--h:min(76svh,640px);height:var(--h);aspect-ratio:390/800;padding:10px;border-radius:46px;background:linear-gradient(145deg,#565a66,#15161b 35%,#2c2e36);box-shadow:0 40px 80px #000a,0 0 0 1px #ffffff22;transform:rotateY(-12deg) rotateX(3deg);transition:transform .7s cubic-bezier(.2,1,.3,1)}
+.screen{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#000}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:translateY(14%) scale(1.04);transition:opacity .5s,transform .7s cubic-bezier(.2,1,.3,1)}
+.screen img.on{opacity:1;transform:none}
+.project{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:16px;align-items:flex-start;transition:opacity .4s}
+.project p{max-width:42ch;color:#c3c6d1}.project small{color:var(--c);font-weight:700}
+.js .project{opacity:.25}.js .project.on{opacity:1}
+.more{padding:90px 0 40px}.more ul{list-style:none;margin-top:24px}
+.more a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px 0;border-top:1px solid #ffffff26;text-decoration:none}
+.more a span{color:#aeb2bf}
+footer{padding:40px 22px 60px;text-align:center;color:#aeb2bf}
+@media(max-width:760px){
+  .story{display:block}
+  .stage{height:58svh;z-index:2;background:linear-gradient(#0b0c10 82%,transparent)}
+  .phone{--h:54svh;border-radius:32px;padding:6px}.screen{border-radius:26px}
+  .project{min-height:62svh;justify-content:flex-start;padding-top:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.phone{transform:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <h1>Prashanth<br>Gowda S</h1>
+    <p>Full-stack developer and B.Tech Cyber Security student in Bengaluru. Scroll, and the phone shows each project I built.</p>
+    <div class="row"><a class="btn solid" href="#work">See the work</a><a class="btn" href="mailto:prashanthjd11@gmail.com">Email me</a><a class="btn" href="https://linkedin.com/in/prashanth-gowda-s-74b771254">LinkedIn</a><a class="btn" href="https://github.com/PrashPrash-do">GitHub</a></div>
+  </header>
+  <div class="story" id="work">
+    <div class="stage" aria-hidden="true"><div class="phone" id="phone"><div class="screen" id="screen"></div></div></div>
+    <div id="list"></div>
+  </div>
+  <section class="more">
+    <h2>Security projects</h2>
+    <ul>
+      <li><a href="https://prashprash-do.github.io/ai-security-lab/"><strong>AI security lab</strong><span>Attack a chatbot and an agent in your browser</span></a></li>
+      <li><a href="../notes/"><strong>Secure Notes</strong><span>Safe login and private notes</span></a></li>
+      <li><a href="../logs/"><strong>SSH log triage</strong><span>Sorts SSH logins by risk</span></a></li>
+      <li><a href="../soc-lab/"><strong>SOC home lab</strong><span>Catch a practice attack with Wazuh</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer>Built by Prashanth Gowda S. <a href="../">Classic portfolio</a></footer>
+<script>
+const projects=[
+ ['profit','ProFit AI','Fitness app with meal scanning and an AI coach.','React, Supabase, Gemini','https://prashprash-do.github.io/fitlife/','#c8ff3d'],
+ ['health','Vitals monitor','Live waveforms and alarms on simulated patient data.','React, TypeScript, Canvas','../health/','#3dffa8'],
+ ['travel','TravelNest','Pick a route on an animated map and get a fare.','React, TypeScript, SVG','../travel/','#ffd23d'],
+ ['shop','LavaValue','Demo shop with filters, saved items and a cart.','React, TypeScript','../shop/','#ff6b4a'],
+ ['cars','Car Rentals','Tour site with a WhatsApp trip planner.','React, TypeScript','../cars/','#ffb000'],
+ ['phishing','Phishing analyzer','Explains why an email looks suspicious.','Python, JavaScript','../phishing/','#7c9cff'],
+];
+const screen=document.getElementById('screen'),list=document.getElementById('list'),phone=document.getElementById('phone');
+for(const [id,name,text,tech,url,color] of projects){
+  screen.insertAdjacentHTML('beforeend',`<img src="img/${id}.webp" alt="" width="780" height="1600">`);
+  list.insertAdjacentHTML('beforeend',`<article class="project" style="--c:${color}"><small>${tech}</small><h2>${name}</h2><p>${text}</p><a class="btn" href="${url}">Open ${name}</a></article>`);
+}
+const shots=[...screen.children],cards=[...list.children];
+document.documentElement.classList.add('js');
+let current=-1;
+function show(i){
+  if(i===current)return;current=i;
+  shots.forEach((s,n)=>s.classList.toggle('on',n===i));
+  cards.forEach((c,n)=>c.classList.toggle('on',n===i));
+  document.body.style.setProperty('--a',projects[i][5]);
+  phone.style.transform=`rotateY(${i%2?12:-12}deg) rotateX(3deg)`;
+}
+function update(){
+  const mobile=matchMedia('(max-width:760px)').matches,line=innerHeight*(mobile?.74:.5);
+  let best=0,dist=Infinity;
+  cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs((mobile?r.top+90:r.top+r.height/2)-line);if(d<dist){dist=d;best=i}});
+  show(best);
+}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+</script>
+</body>
+</html>
