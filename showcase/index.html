@@ -17,7 +17,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--a);outline-offset:4px}
 h1,h2{font-family:Chakra,system-ui,sans-serif;line-height:1.02;letter-spacing:-.02em}
 h1{font-size:clamp(2.8rem,9vw,6.5rem)}h2{font-size:clamp(2rem,5vw,3.4rem)}
 .wrap{max-width:1100px;margin:auto;padding:0 22px}
-.intro{min-height:88svh;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.intro{min-height:62svh;display:flex;flex-direction:column;justify-content:center;gap:22px}
 .intro p{max-width:46ch;font-size:1.2rem;color:#c3c6d1}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .btn{border:1px solid #ffffff40;border-radius:99px;padding:9px 20px;text-decoration:none;font-weight:700;background:#ffffff0d}
@@ -35,6 +35,10 @@ h1{font-size:clamp(2.8rem,9vw,6.5rem)}h2{font-size:clamp(2rem,5vw,3.4rem)}
 .more a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px 0;border-top:1px solid #ffffff26;text-decoration:none}
 .more a span{color:#aeb2bf}
 footer{padding:40px 22px 60px;text-align:center;color:#aeb2bf}
+.gallery{--w:clamp(120px,17vw,200px);position:relative;height:calc(var(--w)*2.05 + 60px);margin:0 calc(50% - 50vw);overflow:hidden;perspective:900px;touch-action:pan-y;cursor:grab;user-select:none}
+.gallery a{position:absolute;left:calc(50% - var(--w)/2);top:20px;width:var(--w);text-decoration:none;text-align:center;font-weight:700;font-size:.85rem}
+.gallery img{display:block;width:100%;aspect-ratio:390/800;object-fit:cover;object-position:top;border-radius:18px;border:1px solid #ffffff30;margin-bottom:8px;pointer-events:none}
+.hint{text-align:center;color:#aeb2bf;font-size:.9rem;margin-bottom:30px}
 @media(max-width:760px){
   .story{display:block}
   .stage{height:58svh;z-index:2;background:linear-gradient(#0b0c10 82%,transparent)}
@@ -51,6 +55,8 @@ footer{padding:40px 22px 60px;text-align:center;color:#aeb2bf}
     <p>Full-stack developer and B.Tech Cyber Security student in Bengaluru. Scroll, and the phone shows each project I built.</p>
     <div class="row"><a class="btn solid" href="#work">See the work</a><a class="btn" href="mailto:prashanthjd11@gmail.com">Email me</a><a class="btn" href="https://linkedin.com/in/prashanth-gowda-s-74b771254">LinkedIn</a><a class="btn" href="https://github.com/PrashPrash-do">GitHub</a></div>
   </header>
+  <div class="gallery" id="gallery" aria-label="All projects"></div>
+  <p class="hint">Drag or swipe the gallery. Tap a screen to open it.</p>
   <div class="story" id="work">
     <div class="stage" aria-hidden="true"><div class="phone" id="phone"><div class="screen" id="screen"></div></div></div>
     <div id="list"></div>
@@ -96,6 +102,44 @@ function update(){
   cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs((mobile?r.top+90:r.top+r.height/2)-line);if(d<dist){dist=d;best=i}});
   show(best);
 }
+// Curved gallery: screens sit on the inside of a cylinder and drift sideways.
+const gallery=document.getElementById('gallery'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const items=[...projects,...projects].map(([id,name,,,url],i)=>{
+  const a=document.createElement('a');a.href=url;a.draggable=false;
+  a.innerHTML=`<img src="img/${id}.webp" alt="">${name}`;
+  if(i>=projects.length){a.tabIndex=-1;a.setAttribute('aria-hidden','true')}
+  gallery.append(a);return a;
+});
+let offset=0,drag=null,moved=false,paused=false;
+function arc(){
+  const n=items.length,step=items[0].offsetWidth*1.12,radius=Math.max(step*3.4,gallery.clientWidth*.6);
+  items.forEach((el,i)=>{
+    const d=((i-offset)%n+n*1.5)%n-n/2,t=d*step/radius,hide=Math.abs(t)>1.25;
+    el.style.visibility=hide?'hidden':'visible';
+    el.style.transform=`translate3d(${Math.sin(t)*radius}px,0,${(1-Math.cos(t))*radius*.55}px) rotateY(${-t*42}deg) scale(.86)`;
+  });
+}
+gallery.addEventListener('pointerdown',e=>{drag={x:e.clientX,from:offset};moved=false});
+gallery.addEventListener('pointermove',e=>{
+  if(!drag)return;const dx=e.clientX-drag.x;
+  if(!moved&&Math.abs(dx)<6)return;
+  if(!moved){moved=true;gallery.setPointerCapture(e.pointerId)}
+  offset=drag.from-dx/(items[0].offsetWidth*1.12);arc();
+});
+for(const type of ['pointerup','pointercancel'])gallery.addEventListener(type,()=>drag=null);
+gallery.addEventListener('click',e=>{if(moved)e.preventDefault()});
+gallery.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')paused=true});
+gallery.addEventListener('pointerleave',()=>{paused=false;drag=null});
+gallery.addEventListener('focusin',e=>{paused=true;offset=items.indexOf(e.target.closest('a'));gallery.scrollLeft=0;arc()});
+gallery.addEventListener('focusout',()=>paused=false);
+addEventListener('resize',arc);
+let last=performance.now();
+(function drift(now){
+  const dt=Math.min(now-last,50);last=now;
+  if(!still&&!drag&&!paused){offset+=dt*.00022;arc()}
+  requestAnimationFrame(drift);
+})(last);
+arc();
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
 </script>
 </body>
