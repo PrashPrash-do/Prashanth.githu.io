@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'">
+<title>Honeypot log analyzer</title>
+<meta name="description" content="A honeypot is a decoy server. This reads its log and shows who knocked, which passwords they tried and what they typed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="../">All projects</a><span><a href="#try">Try it</a><a href="#run">Run it yourself</a></span></nav>
+<main>
+<h1>What did the attacker try?</h1>
+<p>A honeypot is a decoy server. This reads its log and shows who knocked, which passwords they tried and what they typed.</p>
+<section id="try"><textarea id="input" aria-label="Cowrie JSON log" placeholder="Paste lines from cowrie.json" spellcheck="false"></textarea><p class="buttons"><button type="button" id="run">Analyze</button><button type="button" id="sample">Load made-up sample</button></p><p class="note">Your log is read in your browser and is not uploaded.</p>
+<p id="status" role="status"></p>
+<div id="out"></div></section>
+<h2>How it works</h2><ol><li><a href="https://github.com/cowrie/cowrie">Cowrie</a> pretends to be an SSH server and records every attempt.</li><li>Each command is matched against patterns for MITRE ATT&amp;CK techniques.</li><li>Five or more failed logins are marked as brute force.</li></ol>
+<h2 id="run">Run it yourself</h2><ol><li>Install Python from <a href="https://www.python.org/downloads/">python.org/downloads</a>. On Windows, tick <b>Add python.exe to PATH</b>.</li><li><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it.</li><li>Open a terminal in the <b>ai-honeypot</b> folder.</li><li>Try the sample: <code>python analyze.py sample.json</code></li><li>For real traffic, rent a separate small Linux server and follow the <a href="https://docs.cowrie.org">Cowrie install guide</a>. Never use your own laptop or home network.</li><li>Copy its <code>cowrie.json</code> back and run <code>python analyze.py cowrie.json</code>.</li><li>Optional AI replies: see <a href="https://docs.cowrie.org/en/latest/LLM.html">Cowrie LLM mode</a>. Set a spending limit on any API key.</li></ol>
+<h2>Limits</h2><ul><li>This analyzes logs. It is not a honeypot itself and has no AI in it.</li><li>The technique list is short, so some attacks get no label.</li><li>The sample log is made up.</li></ul>
+<p><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/tree/main/ai-honeypot">Source code on GitHub</a>. Built by Prashanth Gowda S.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

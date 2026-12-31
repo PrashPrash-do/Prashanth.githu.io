@@ -1,0 +1,10 @@
+const assert = require('assert');
+const { check } = require('./guard.js');
+const cables = [{ name: 'demo', points: [{ lat: 60, lon: 24 }, { lat: 60, lon: 26 }] }];
+const track = (sog, heading, lat = 60.001) => [0, 5, 10, 15].map((m) => ({ time: m * 60000, lat, lon: 25 + m / 1000, sog, cog: 90, heading }));
+assert.strictEqual(check(track(3, 180), cables).level, 'Look now');
+assert.strictEqual(check(track(3, 90), cables).level, 'Watch');
+assert.strictEqual(check(track(12, 180), cables), null);
+assert.strictEqual(check(track(3, 180, 60.2), cables), null);
+assert.strictEqual(check(track(3, 180).slice(0, 2), cables), null);
+console.log('Cable guard tests passed.');

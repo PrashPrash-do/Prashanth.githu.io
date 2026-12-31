@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'">
+<title>Wi-Fi motion log</title>
+<meta name="description" content="An ESP32 board running ESPectre senses movement from changes in Wi-Fi. This turns its readings into a list of motion events.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="../">All projects</a><span><a href="#try">Try it</a><a href="#run">Run it yourself</a></span></nav>
+<main>
+<h1>When did something move?</h1>
+<p>An ESP32 board running ESPectre senses movement from changes in Wi-Fi. This turns its readings into a list of motion events.</p>
+<section id="try"><p><label>History CSV <input type="file" id="file" accept=".csv"></label></p><p><label>Threshold <input type="range" id="limit" min="0.05" max="1" step="0.05" value="0.5"> <span id="limitOut">0.50</span></label></p><p class="buttons"><button type="button" id="sample">Load made-up sample</button></p><canvas id="chart" width="900" height="260" aria-label="Movement score over time"></canvas>
+<p id="status" role="status"></p>
+<div id="out"></div></section>
+<h2>How it works</h2><ol><li>The board reports a movement score.</li><li>A score above your threshold counts as motion.</li><li>Readings less than 10 seconds apart become one event.</li></ol>
+<h2 id="run">Run it yourself</h2><ol><li>Install Python from <a href="https://www.python.org/downloads/">python.org/downloads</a>. On Windows, tick <b>Add python.exe to PATH</b>.</li><li><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it.</li><li>Open a terminal in the <b>wifi-motion</b> folder.</li><li>Try the sample: <code>python motion.py sample.csv</code></li><li>With an ESP32 (C6, S3 or C3), flash it using the <a href="https://espectre.dev/tools/flash/">ESPectre flash tool</a>.</li><li>Add it to Home Assistant, open the movement score history and download it as CSV.</li><li>Run <code>python motion.py history.csv</code>. Events are saved in <code>motion.db</code>.</li></ol>
+<h2>Limits</h2><ul><li>Not tested with a physical board. The sample readings are made up.</li><li>It detects movement, not still people or how many people.</li><li>It needs an exported file, not a live feed.</li><li>Only monitor rooms where the people there have agreed.</li></ul>
+<p><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/tree/main/wifi-motion">Source code on GitHub</a>. Built by Prashanth Gowda S.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

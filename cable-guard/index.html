@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://meri.digitraffic.fi https://overpass-api.de">
+<title>Undersea cable guard</title>
+<meta name="description" content="Watches ships in the Gulf of Finland and flags any that move slowly near a mapped undersea cable for ten minutes or more.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="../">All projects</a><span><a href="#try">Try it</a><a href="#run">Run it yourself</a></span></nav>
+<main>
+<h1>Is a ship dragging over a cable?</h1>
+<p>Watches ships in the Gulf of Finland and flags any that move slowly near a mapped undersea cable for ten minutes or more.</p>
+<section id="try"><p class="buttons"><button type="button" id="live">Start live watch</button><button type="button" id="demo">Show a made-up example</button></p><p class="note">Keep this page open. A live flag needs at least ten minutes of watching.</p>
+<p id="status" role="status"></p>
+<div id="out"></div></section>
+<h2>How it works</h2><ol><li>Ship positions come from <a href="https://www.digitraffic.fi/en/marine-traffic">Fintraffic Digitraffic</a> (CC BY 4.0), once a minute.</li><li>Cable lines come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</li><li>Within 1 km, at 0.5 to 7 knots, for 10 minutes: Watch.</li><li>If the ship also points away from where it is moving: Look now.</li></ol>
+<h2 id="run">Run it yourself</h2><ol><li>Install Python from <a href="https://www.python.org/downloads/">python.org/downloads</a>. On Windows, tick <b>Add python.exe to PATH</b>.</li><li><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it.</li><li>Open a terminal in the <b>cable-guard</b> folder.</li><li>Run <code>python -m http.server</code> and open <code>http://localhost:8000</code>.</li></ol>
+<h2>Limits</h2><ul><li>A flag is a reason to look, not proof of harm. Tugs, fishing and survey ships can trigger it.</li><li>OpenStreetMap does not have every cable.</li><li>Covers only the Gulf of Finland area.</li></ul>
+<p><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/tree/main/cable-guard">Source code on GitHub</a>. Built by Prashanth Gowda S.</p>
+</main>
+<script src="guard.js"></script><script src="app.js"></script>
+</body>
+</html>
