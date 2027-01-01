@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src https://overpass-api.de">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Camera-aware walking routes</title>
+<meta name="description" content="Compare the shortest walk with one that passes fewer mapped surveillance cameras.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="../">All projects</a><span><a href="#how">How it works</a><a href="#run">Run it yourself</a></span></nav>
+<main>
+  <h1>Which way home has fewer cameras?</h1>
+  <p>Zoom in to your area, tap a start, then tap an end. You get the shortest walk and one that passes fewer mapped cameras.</p>
+  <p class="buttons"><button type="button" id="demo">Show a made-up example</button><button type="button" id="reset">Start again</button></p>
+  <p id="status" role="status">Tap the map to set your start.</p>
+  <div id="map" aria-label="Map"></div>
+  <p class="key"><span class="short">Shortest</span><span class="quiet">Fewer cameras</span><span class="cam">Camera</span></p>
+  <div id="result" aria-live="polite"></div>
+  <p class="note">Only cameras that volunteers have added to OpenStreetMap are counted. A route showing none can still be watched.</p>
+
+  <h2 id="how">How it works</h2>
+  <ol>
+    <li>Streets and camera positions come from OpenStreetMap through the Overpass API.</li>
+    <li>Streets become a graph: junctions and bends are points, street pieces are links.</li>
+    <li>A street piece within 30 metres of a camera counts as watched.</li>
+    <li>Dijkstra's algorithm runs twice: once on distance, once with 600 extra metres for each watched piece.</li>
+  </ol>
+  <p>Your start and end stay in your browser. The area around them is sent to the Overpass server, and map pictures come from OpenStreetMap.</p>
+
+  <h2 id="run">Run it yourself</h2>
+  <ol>
+    <li>Install Python from <a href="https://www.python.org/downloads/">python.org/downloads</a>.</li>
+    <li><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it.</li>
+    <li>Open a terminal in the <b>camera-map</b> folder.</li>
+    <li>Type <code>python -m http.server</code> (on Mac or Linux, <code>python3 -m http.server</code>).</li>
+    <li>Open <code>http://localhost:8000</code> in your browser.</li>
+  </ol>
+  <p><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/tree/main/camera-map">Source code on GitHub</a>. Built by Prashanth Gowda S.</p>
+</main>
+<script src="vendor/leaflet.js"></script>
+<script src="route.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'">
+<title>Plane sound locator</title>
+<meta name="description" content="A passing plane sounds higher as it approaches and lower as it leaves. The shape of that drop tells you roughly where the listener stood.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="../">All projects</a><span><a href="#try">Try it</a><a href="#run">Run it yourself</a></span></nav>
+<main>
+<h1>Where were you when the plane passed?</h1>
+<p>A passing plane sounds higher as it approaches and lower as it leaves. The shape of that drop tells you roughly where the listener stood.</p>
+<section id="try"><p><label>Recording <input type="file" id="file" accept="audio/*"></label></p><p><label>Speed (knots) <input type="number" id="speed" size="6"></label><label>Height above you (m) <input type="number" id="height" size="6"></label></p><p>Plane position at the second the recording began:</p><p><label>Latitude <input type="number" step="any" id="lat"></label><label>Longitude <input type="number" step="any" id="lon"></label><label>Heading (degrees) <input type="number" id="heading"></label></p><textarea id="list" aria-label="Seconds and hertz, one pair per line" placeholder="seconds,hertz"></textarea><p class="buttons"><button type="button" id="run">Find</button><button type="button" id="sample">Show a made-up example</button></p><canvas id="chart" width="900" height="260" aria-label="Pitch over time"></canvas><p class="note">The recording stays in your browser.</p>
+<p id="status" role="status"></p>
+<div id="out"></div></section>
+<h2>How it works</h2><ol><li>The strongest pitch is measured every half second.</li><li>A physics model predicts the pitch for many possible listener positions.</li><li>The position whose curve matches best wins. There is one on each side of the flight path.</li></ol>
+<h2 id="run">Run it yourself</h2><ol><li>Install Python from <a href="https://www.python.org/downloads/">python.org/downloads</a>. On Windows, tick <b>Add python.exe to PATH</b>.</li><li><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it.</li><li>Open a terminal in the <b>plane-locator</b> folder.</li><li>Note the time you start recording a plane.</li><li>Look up that plane's position, speed, height and heading at that time, for example from the <a href="https://api.adsb.lol/docs">adsb.lol API</a>.</li><li>Run <code>python -m http.server</code> and open <code>http://localhost:8000</code>.</li></ol>
+<h2>Limits</h2><ul><li>Tested only on made-up data, not a real recording.</li><li>Assumes the plane flies level and straight at one speed.</li><li>Wind, traffic and other noise can ruin the pitch track.</li><li>You enter the plane details yourself; there is no automatic lookup.</li></ul>
+<p><a href="https://github.com/PrashPrash-do/Prashanth.githu.io/tree/main/plane-locator">Source code on GitHub</a>. Built by Prashanth Gowda S.</p>
+</main>
+<script src="locate.js"></script><script src="app.js"></script>
+</body>
+</html>
